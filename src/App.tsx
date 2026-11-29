@@ -3,12 +3,10 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { AuthProvider } from './contexts/AuthContext';
-import { useTheme } from './contexts/ThemeContext';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import { MarketingLayout } from './components/marketing/Layout';
+import { AppShell, MarketingLayout } from './components/marketing/Layout';
 import FreeToolsPage from './pages/FreeToolsPage';
 import FreeToolPage from './pages/FreeToolPage';
+import NotFoundPage from './pages/NotFoundPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import ProductPage from './pages/ProductPage';
@@ -164,28 +162,18 @@ function useAnalyticsTracking() {
   }, [location.pathname]);
 }
 
-// Public marketing pages use the new dark layout; logged-in tools keep the app layout.
+// Every page shares the new navbar and footer. Public pages use the full marketing
+// layout; sign-in, account and tool pages use the app shell (tool content unchanged).
 const MARKETING_PATHS = ['/', '/product', '/use-cases', '/about', '/contact', '/free-tools'];
 const isMarketingPath = (path: string) =>
   MARKETING_PATHS.includes(path.replace(/\/+$/, '') || '/') || path.startsWith('/free-tools/');
 
 // Layout wrapper
 const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
   const { pathname } = useLocation();
   useAnalyticsTracking();
   if (isMarketingPath(pathname)) return <MarketingLayout>{children}</MarketingLayout>;
-  return (
-    <div className={`min-h-screen flex flex-col transition-colors duration-300 ${isDark ? 'bg-dark' : 'bg-white'}`}>
-      <Navbar />
-      <main className="flex-1 pt-20">
-        {children}
-      </main>
-      <SavedDocumentsSidebar />
-      <Footer />
-    </div>
-  );
+  return <AppShell extra={<SavedDocumentsSidebar />}>{children}</AppShell>;
 };
 
 function App() {
@@ -221,6 +209,7 @@ function App() {
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route path="/freight-calculator" element={<ProtectedRoute component={FreightCalculatorPage} />} />
               <Route path="/letterhead" element={<ProtectedRoute component={LetterheadPage} />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </AppLayout>
         </Router>

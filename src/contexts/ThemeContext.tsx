@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, ReactNode } from 'react';
 
 interface ThemeContextType {
   theme: 'light' | 'dark';
@@ -10,42 +10,24 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('marketing-theme');
-      if (saved === 'light' || saved === 'dark') return saved;
-    }
-    return 'dark';
-  });
-
-  const [brightness, setBrightnessState] = useState<number>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('marketing-brightness');
-      if (saved) return Math.min(100, Math.max(30, Number(saved)));
-    }
-    return 100;
-  });
+  // The site uses one dark design everywhere. The context keeps its shape so the
+  // tool pages that read `theme` keep working; it always reports dark.
+  const theme = 'dark' as const;
+  const brightness = 100;
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      root.classList.remove('light');
-    } else {
-      root.classList.add('light');
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('marketing-theme', theme);
-  }, [theme]);
+    root.classList.add('dark');
+    root.classList.remove('light');
+    root.style.setProperty('--page-brightness', '100%');
+    try {
+      localStorage.removeItem('marketing-theme');
+      localStorage.removeItem('marketing-brightness');
+    } catch {}
+  }, []);
 
-  useEffect(() => {
-    document.documentElement.style.setProperty('--page-brightness', `${brightness}%`);
-    localStorage.setItem('marketing-brightness', String(brightness));
-  }, [brightness]);
-
-  const toggleTheme = () => setTheme(prev => prev === 'light' ? 'dark' : 'light');
-
-  const setBrightness = (v: number) => setBrightnessState(Math.min(100, Math.max(30, v)));
+  const toggleTheme = () => {};
+  const setBrightness = (_v: number) => {};
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, brightness, setBrightness }}>

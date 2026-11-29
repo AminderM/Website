@@ -266,13 +266,9 @@ const AccountPage: React.FC = () => {
     { id: 'account',      label: 'Account',      icon: <Settings className="w-4 h-4" /> },
   ];
 
-  const card = `rounded-xl border p-6 ${isDark ? 'bg-dark-300 border-gray-700' : 'bg-white border-gray-200'}`;
-  const inp = `w-full px-3 py-2 rounded-lg border text-sm outline-none transition-colors ${
-    isDark
-      ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-500 focus:border-primary-500'
-      : 'bg-white border-gray-300 text-gray-900 placeholder-gray-400 focus:border-primary-500'
-  }`;
-  const lbl = `block text-xs font-semibold uppercase tracking-wider mb-1.5 ${isDark ? 'text-gray-400' : 'text-gray-500'}`;
+  const card = 'mk-panel';
+  const inp = 'mk-input';
+  const lbl = 'mk-label';
 
   const planRows: [string, boolean | string, boolean | string][] = [
     ['Fuel Surcharge Calculator', true,         true],
@@ -288,7 +284,8 @@ const AccountPage: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <div className="mk mk-page mk-skin">
+    <div className="mk-container" style={{ paddingBottom: 96 }}>
       <SEO
         title="Account Settings | Integra AI"
         description="Manage your Integra AI account settings, subscription, and profile."
@@ -297,54 +294,34 @@ const AccountPage: React.FC = () => {
       />
 
       {/* Page header */}
-      <div className="flex items-center gap-4 mb-8">
-        <div className="w-14 h-14 rounded-full bg-primary-600 flex items-center justify-center text-white font-bold text-lg shrink-0">
-          {initials}
+      <div className="mk-apphead">
+        <div style={{ minWidth: 0 }}>
+          <p className="mk-eyebrow">Account settings</p>
+          <h1 className="mk-h1" style={{ overflowWrap: 'anywhere' }}>{firstName}</h1>
+          <p className="mk-mono" style={{ margin: '12px 0 0', textTransform: 'none', overflowWrap: 'anywhere' }}>{user?.email}</p>
         </div>
-        <div className="min-w-0">
-          <h1 className={`text-2xl font-bold truncate ${isDark ? 'text-white' : 'text-gray-900'}`}>
-            {firstName}
-          </h1>
-          <p className={`text-sm truncate ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>{user?.email}</p>
-        </div>
-        <span className={`ml-auto shrink-0 text-xs font-bold px-3 py-1 rounded-full ${
-          isEnterprise
-            ? 'bg-yellow-500/20 text-yellow-400'
-            : isPro
-            ? 'bg-primary-600/20 text-primary-400'
-            : isDark ? 'bg-gray-700 text-gray-400' : 'bg-gray-100 text-gray-500'
-        }`}>
-          {tierLabel}
+        <span className={`mk-status ${isPro ? 'mk-status--beta' : 'mk-status--soon'}`} aria-label={`Plan: ${tierLabel}`}>
+          <span aria-hidden="true" className="mk-sr-only">{initials}</span>{tierLabel}
         </span>
       </div>
 
-      <div className="flex flex-col md:flex-row gap-6">
+      <div className="mk-account">
 
         {/* Tab sidebar */}
-        <aside className="md:w-48 shrink-0">
-          <div className={`rounded-xl border overflow-hidden ${isDark ? 'bg-dark-300 border-gray-700' : 'bg-white border-gray-200'}`}>
-            {tabs.map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-left transition-colors border-b last:border-b-0 ${
-                  isDark ? 'border-gray-700' : 'border-gray-100'
-                } ${
-                  activeTab === tab.id
-                    ? isDark
-                      ? 'bg-primary-600/20 text-primary-400'
-                      : 'bg-primary-50 text-primary-700'
-                    : isDark
-                    ? 'text-gray-300 hover:bg-dark-400'
-                    : 'text-gray-700 hover:bg-gray-50'
-                }`}
-              >
-                {tab.icon}
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </aside>
+        <nav aria-label="Account sections" className="mk-account__tabs">
+          {tabs.map(tab => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              aria-current={activeTab === tab.id ? 'page' : undefined}
+              className="mk-account__tab"
+            >
+              {tab.icon}
+              {tab.label}
+            </button>
+          ))}
+        </nav>
 
         {/* Content */}
         <div className="flex-1 min-w-0">
@@ -352,7 +329,7 @@ const AccountPage: React.FC = () => {
           {/* ── PROFILE ── */}
           {activeTab === 'profile' && (
             <div className={card}>
-              <h2 className={`text-base font-bold mb-5 ${isDark ? 'text-white' : 'text-gray-900'}`}>Profile Information</h2>
+              <h2 className="mk-h3 mk-h3--sm" style={{ marginBottom: 20 }}>Profile Information</h2>
               <div className="space-y-4">
                 <div>
                   <label className={lbl}>Full Name</label>
@@ -520,7 +497,7 @@ const AccountPage: React.FC = () => {
               <div className={card}>
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h2 className={`text-base font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>Current Plan</h2>
+                    <h2 className="mk-h3 mk-h3--sm" style={{ marginBottom: 8 }}>Current Plan</h2>
                     <div className={`text-3xl font-black ${
                       isEnterprise ? 'text-yellow-400' : isPro ? 'text-primary-400' : isDark ? 'text-gray-300' : 'text-gray-700'
                     }`}>
@@ -667,7 +644,7 @@ const AccountPage: React.FC = () => {
           {/* ── PAYMENT ── */}
           {activeTab === 'payment' && (
             <div className={card}>
-              <h2 className={`text-base font-bold mb-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>Payment & Billing</h2>
+              <h2 className="mk-h3 mk-h3--sm" style={{ marginBottom: 8 }}>Payment & Billing</h2>
               <p className={`text-sm mb-6 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
                 Manage your payment methods, invoices, and billing details via the Stripe Customer Portal.
               </p>
@@ -726,7 +703,7 @@ const AccountPage: React.FC = () => {
           {/* ── SECURITY ── */}
           {activeTab === 'security' && (
             <div className={card}>
-              <h2 className={`text-base font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>Security</h2>
+              <h2 className="mk-h3 mk-h3--sm" style={{ marginBottom: 8 }}>Security</h2>
 
               {isOAuth ? (
                 <div className={`flex items-start gap-3 p-4 rounded-lg border mt-4 ${
@@ -816,7 +793,7 @@ const AccountPage: React.FC = () => {
             }`}>
               <div className="flex items-center gap-2 mb-2">
                 <AlertTriangle className="w-5 h-5 text-red-500" />
-                <h2 className={`text-base font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>Danger Zone</h2>
+                <h2 className="mk-h3 mk-h3--sm" style={{ marginBottom: 0 }}>Danger Zone</h2>
               </div>
               <p className={`text-sm mb-6 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
                 Permanently delete your account and all associated data. This action cannot be undone.
@@ -847,6 +824,7 @@ const AccountPage: React.FC = () => {
 
         </div>
       </div>
+    </div>
     </div>
   );
 };
@@ -879,7 +857,7 @@ const HistoryTab: React.FC<{ token: string | null; isDark: boolean; BACKEND_URL:
       <div className={`px-6 py-4 border-b flex items-center justify-between ${isDark ? 'border-gray-700' : 'border-gray-100'}`}>
         <div className="flex items-center gap-2">
           <History className={`w-4 h-4 ${isDark ? 'text-zinc-400' : 'text-gray-500'}`} />
-          <h2 className={`text-base font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>Document History</h2>
+          <h2 className="mk-h3 mk-h3--sm" style={{ marginBottom: 0 }}>Document History</h2>
         </div>
         {items.length > 0 && (
           <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${isDark ? 'bg-dark-400 text-gray-400' : 'bg-gray-100 text-gray-500'}`}>
