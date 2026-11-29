@@ -335,7 +335,7 @@ const ESignaturePage: React.FC = () => {
             <div className="p-2.5 rounded-xl bg-teal-500/20">
               <PenLine className="w-6 h-6 text-teal-400" />
             </div>
-            <h1 className="text-2xl font-black">e-Signature</h1>
+            <h1 className="mk-toolh1 text-2xl font-black">e-Signature</h1>
           </div>
           <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
             Upload a PDF, draw or type your signature and initials, place them anywhere on the document, then download the signed PDF.

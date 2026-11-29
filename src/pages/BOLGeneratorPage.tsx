@@ -352,8 +352,8 @@ const BOLGeneratorPage: React.FC = () => {
           <div className="no-print"><BackToTools /></div>
           {/* Header */}
           <div className="mb-12 no-print">
-          <h1 className={`text-3xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-            📋 BOL Generator
+          <h1 className={`mk-toolh1 text-3xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            BOL Generator
           </h1>
           <p className={isDark ? 'text-gray-400' : 'text-gray-600'}>
             Fill in the details below. Your BOL updates live as you type.
