@@ -376,7 +376,7 @@ const BOLGeneratorPage: React.FC = () => {
                       type="text"
                       value={form.bolNumber}
                       onChange={(e: any) => handleInputChange('bolNumber', e.target.value)}
-                      placeholder="BOL-2024-00001"
+                      placeholder={`BOL-${new Date().getFullYear()}-00001`}
                     />
                     <button
                       onClick={genBOL}

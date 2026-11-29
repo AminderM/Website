@@ -28,8 +28,8 @@ const SignupPage: React.FC = () => {
       setError('Please enter a valid email address');
       return false;
     }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters');
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters');
       return false;
     }
     if (password !== confirmPassword) {
@@ -95,7 +95,7 @@ const SignupPage: React.FC = () => {
             Create Account
           </h1>
           <p className={isDark ? 'text-gray-400' : 'text-gray-600'}>
-            Start generating professional BOLs in minutes
+            Free IFTA, BOL, invoice and fuel surcharge tools. No credit card.
           </p>
         </div>
 
@@ -177,7 +177,7 @@ const SignupPage: React.FC = () => {
                 />
               </div>
               <p className={`text-xs mt-1 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-                At least 6 characters
+                At least 8 characters
               </p>
             </div>
 

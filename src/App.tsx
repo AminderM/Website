@@ -6,6 +6,9 @@ import { AuthProvider } from './contexts/AuthContext';
 import { useTheme } from './contexts/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import { MarketingLayout } from './components/marketing/Layout';
+import FreeToolsPage from './pages/FreeToolsPage';
+import FreeToolPage from './pages/FreeToolPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import ProductPage from './pages/ProductPage';
@@ -36,11 +39,15 @@ import { BACKEND_URL } from './config/api';
 
 const ANALYTICS_BASE = BACKEND_URL;
 
+// The build-time prerender (scripts/prerender.js) identifies itself so it is never tracked.
+const IS_PRERENDER = typeof navigator !== 'undefined' && navigator.userAgent.includes('IntegraPrerender');
+
 function useAnalyticsTracking() {
   const location = useLocation();
 
   // Session start → then pageview with fresh IDs (fires on every route change)
   useEffect(() => {
+    if (IS_PRERENDER) return;
     const params = new URLSearchParams(location.search);
     fetch(`${ANALYTICS_BASE}/api/customer-analytics/track/session/start`, {
       method: 'POST',
@@ -79,6 +86,7 @@ function useAnalyticsTracking() {
 
   // Click tracking — single global listener, mounted once for lifetime of app
   useEffect(() => {
+    if (IS_PRERENDER) return;
     const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       fetch(`${ANALYTICS_BASE}/api/customer-analytics/track/click`, {
@@ -104,6 +112,7 @@ function useAnalyticsTracking() {
 
   // Scroll depth — re-arms on each route change, reports milestones + on navigate/tab-hide
   useEffect(() => {
+    if (IS_PRERENDER) return;
     const pageUrl = window.location.href;
     const startTime = Date.now();
     let maxDepth = 0;
@@ -155,11 +164,18 @@ function useAnalyticsTracking() {
   }, [location.pathname]);
 }
 
+// Public marketing pages use the new dark layout; logged-in tools keep the app layout.
+const MARKETING_PATHS = ['/', '/product', '/use-cases', '/about', '/contact', '/free-tools'];
+const isMarketingPath = (path: string) =>
+  MARKETING_PATHS.includes(path.replace(/\/+$/, '') || '/') || path.startsWith('/free-tools/');
+
 // Layout wrapper
 const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  const { pathname } = useLocation();
   useAnalyticsTracking();
+  if (isMarketingPath(pathname)) return <MarketingLayout>{children}</MarketingLayout>;
   return (
     <div className={`min-h-screen flex flex-col transition-colors duration-300 ${isDark ? 'bg-dark' : 'bg-white'}`}>
       <Navbar />
@@ -186,6 +202,8 @@ function App() {
               <Route path="/use-cases" element={<UseCasesPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/free-tools" element={<FreeToolsPage />} />
+              <Route path="/free-tools/:slug" element={<FreeToolPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />
               <Route path="/verify-otp" element={<VerifyOTPPage />} />

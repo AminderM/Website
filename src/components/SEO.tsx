@@ -7,6 +7,8 @@ interface SEOProps {
   canonical: string;
   ogImage?: string;
   noIndex?: boolean;
+  /** Structured data (schema.org) objects, rendered as JSON-LD. */
+  jsonLd?: object | object[];
 }
 
 const DEFAULT_OG_IMAGE = 'https://integratedtech.ca/og-image.png';
@@ -17,8 +19,12 @@ const SEO: React.FC<SEOProps> = ({
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
   noIndex = false,
+  jsonLd,
 }) => (
   <Helmet>
+    {jsonLd && (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((d, i) => (
+      <script key={i} type="application/ld+json">{JSON.stringify(d)}</script>
+    ))}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

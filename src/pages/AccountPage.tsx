@@ -615,7 +615,7 @@ const AccountPage: React.FC = () => {
                             pricingCycle === c ? 'bg-primary-600 text-white' : isDark ? 'text-gray-400' : 'text-gray-500'
                           }`}
                         >
-                          {c === 'monthly' ? 'Monthly' : 'Annual (–20%)'}
+                          {c === 'monthly' ? 'Monthly' : 'Annual'}
                         </button>
                       ))}
                     </div>

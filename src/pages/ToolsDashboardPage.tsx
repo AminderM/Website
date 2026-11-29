@@ -164,7 +164,7 @@ const ToolsDashboardPage: React.FC = () => {
 
   const handleToolClick = (tool: typeof tools[0]) => {
     if (tool.pro && !paid) {
-      navigate('/product#pricing');
+      navigate('/contact');
       return;
     }
     navigate(tool.path);
@@ -222,18 +222,18 @@ const ToolsDashboardPage: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="w-2 h-2 rounded-full bg-primary-500 animate-pulse" />
               <p className={`text-sm font-medium ${isDark ? 'text-zinc-300' : 'text-gray-700'}`}>
-                You're on the <strong>Free</strong> plan — upgrade to unlock all 7 tools
+                You're on the <strong>Free</strong> plan. Talk to us to unlock all 9 tools.
               </p>
             </div>
             <button
-              onClick={() => navigate('/product')}
+              onClick={() => navigate('/contact')}
               className={`shrink-0 flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg transition-all ${
                 isDark
                   ? 'bg-primary-600/20 text-primary-400 hover:bg-primary-600/30 border border-primary-600/20'
                   : 'bg-primary-600 text-white hover:bg-primary-700'
               }`}
             >
-              Upgrade to Pro
+              Talk to us to unlock
               <ArrowRight className="w-3 h-3" />
             </button>
           </motion.div>
@@ -268,7 +268,7 @@ const ToolsDashboardPage: React.FC = () => {
                     isDark ? 'bg-dark-400 border-white/10 text-zinc-400' : 'bg-gray-100 border-gray-300 text-gray-600'
                   }`}>
                     <Lock className="w-2.5 h-2.5" />
-                    Pro
+                    Talk to us to unlock
                   </div>
                 )}
 
@@ -304,7 +304,7 @@ const ToolsDashboardPage: React.FC = () => {
                 {/* Locked CTA */}
                 {locked && (
                   <p className={`text-xs mt-2 font-medium ${isDark ? 'text-primary-600' : 'text-primary-500'}`}>
-                    Upgrade to unlock →
+                    Talk to us to unlock →
                   </p>
                 )}
               </motion.div>

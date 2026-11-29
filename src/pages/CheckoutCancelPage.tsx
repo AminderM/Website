@@ -13,7 +13,7 @@ const CheckoutCancelPage: React.FC = () => {
     <div className={`min-h-[60vh] flex items-center justify-center px-4 ${isDark ? 'bg-dark' : 'bg-white'}`}>
       <SEO
         title="Payment Cancelled | Integra AI"
-        description="Your payment was cancelled. Return to pricing to try again."
+        description="Your payment was cancelled. No charge was made."
         canonical="https://integratedtech.ca/checkout/cancel"
         noIndex={true}
       />
@@ -29,10 +29,10 @@ const CheckoutCancelPage: React.FC = () => {
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button
-            onClick={() => navigate('/product#pricing')}
+            onClick={() => navigate('/contact')}
             className="btn-primary inline-flex items-center gap-2"
           >
-            View Plans
+            Contact us
           </button>
           <button
             onClick={() => navigate(-1)}
