@@ -32,8 +32,9 @@ import LetterheadPage from './pages/LetterheadPage';
 import SavedDocumentsSidebar from './components/SavedDocumentsSidebar';
 import ScrollToTop from './components/ScrollToTop';
 import './index.css';
+import { BACKEND_URL } from './config/api';
 
-const ANALYTICS_BASE = 'https://api.staging.integratedtech.ca';
+const ANALYTICS_BASE = BACKEND_URL;
 
 function useAnalyticsTracking() {
   const location = useLocation();

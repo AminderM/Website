@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle, Loader2, AlertCircle } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import SEO from '../components/SEO';
+import { BACKEND_URL } from '../config/api';
 
 interface FormData {
   firstName: string; lastName: string; email: string; company: string; phone: string; role: string; fleetSize: string; message: string;
@@ -14,7 +15,6 @@ const ContactPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'https://api.staging.integratedtech.ca';
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -34,7 +34,7 @@ const ContactPage: React.FC = () => {
       if (response.ok) {
         setSubmitStatus('success');
         setFormData({ firstName: '', lastName: '', email: '', company: '', phone: '', role: '', fleetSize: '', message: '' });
-        fetch('https://api.staging.integratedtech.ca/api/customer-analytics/track/conversion', {
+        fetch(`${BACKEND_URL}/api/customer-analytics/track/conversion`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

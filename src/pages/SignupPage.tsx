@@ -4,6 +4,7 @@ import { Mail, Lock, User, Phone, AlertCircle } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import SEO from '../components/SEO';
+import { BACKEND_URL } from '../config/api';
 
 const SignupPage: React.FC = () => {
   const [name, setName] = useState('');
@@ -46,7 +47,7 @@ const SignupPage: React.FC = () => {
     setIsLoading(true);
     try {
       const result = await signup({ full_name: name, email, password, phone: phone || undefined });
-      fetch('https://api.staging.integratedtech.ca/api/customer-analytics/track/conversion', {
+      fetch(`${BACKEND_URL}/api/customer-analytics/track/conversion`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

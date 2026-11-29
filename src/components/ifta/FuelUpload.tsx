@@ -6,6 +6,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { isPaidUser, isProUser } from '../../types/auth';
 import { ParsedFuelReceipt } from '../../hooks/useIftaCalculation';
 import ReceiptCard from './ReceiptCard';
+import { BACKEND_URL } from '../../config/api';
 
 const FREE_FUEL_LIMIT = 20;
 
@@ -155,7 +156,7 @@ const FuelUpload: React.FC<Props> = ({ onConfirm, onBack }) => {
       try {
         const fd = new FormData();
         fd.append('file', file);
-        const response = await fetch('https://api.staging.integratedtech.ca/api/ifta/parse-receipt', {
+        const response = await fetch(`${BACKEND_URL}/api/ifta/parse-receipt`, {
           method: 'POST',
           body: fd,
         });
