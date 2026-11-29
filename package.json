@@ -26,6 +26,7 @@
     "react": "^19.2.3",
     "react-apple-login": "^1.1.6",
     "react-dom": "^19.2.3",
+    "react-helmet-async": "^3.0.0",
     "react-leaflet": "^5.0.0",
     "react-router-dom": "^7.13.0",
     "react-scripts": "5.0.1",
@@ -35,7 +36,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "react-scripts build && node scripts/prerender.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "mock-server": "node mock-auth-server.js"
@@ -61,6 +62,7 @@
   "devDependencies": {
     "autoprefixer": "^10.4.23",
     "postcss": "^8.5.6",
+    "puppeteer-core": "24.43.1",
     "tailwindcss": "^3.4.0"
   }
 }

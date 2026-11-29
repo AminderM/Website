@@ -1,7 +1,9 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { useTheme } from '../contexts/ThemeContext';
+import SEO from '../components/SEO';
 import { Printer, Download, Upload, X, LayoutTemplate, RefreshCw, Check } from 'lucide-react';
 import BackToTools from '../components/BackToTools';
+import { BACKEND_URL } from '../config/api';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -542,7 +544,7 @@ const LetterheadPage: React.FC = () => {
     const html = buildHTML(template, data, false);
     setPdfLoading(true);
     try {
-      const res = await fetch('https://api.staging.integratedtech.ca/api/web-tools/letterhead/pdf', {
+      const res = await fetch(`${BACKEND_URL}/api/web-tools/letterhead/pdf`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ html }),
@@ -599,6 +601,12 @@ const LetterheadPage: React.FC = () => {
 
   return (
     <div className={`min-h-screen py-8 px-4 ${isDark ? 'bg-dark-300' : 'bg-gray-50'}`}>
+      <SEO
+        title="Letterhead Generator | Integra AI"
+        description="Design and download professional company letterhead with Integra AI's letterhead generator."
+        canonical="https://integratedtech.ca/letterhead"
+        noIndex={true}
+      />
       <div className="max-w-7xl mx-auto">
         <BackToTools />
 
