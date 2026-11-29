@@ -1,3 +1,28 @@
-# https://www.robotstxt.org/robotstxt.html
+# Public pages are open to search engines.
 User-agent: *
-Disallow:
+Allow: /
+Allow: /product
+Allow: /use-cases
+Allow: /about
+Allow: /contact
+Allow: /free-tools
+
+# Account, checkout and the logged-in tools stay private.
+Disallow: /login
+Disallow: /signup
+Disallow: /forgot-password
+Disallow: /verify-otp
+Disallow: /checkout/
+Disallow: /account
+Disallow: /tools
+Disallow: /bol-generator
+Disallow: /fuel-surcharge
+Disallow: /ifta-calculator
+Disallow: /invoice-generator
+Disallow: /pdf-to-word
+Disallow: /word-to-pdf
+Disallow: /e-signature
+Disallow: /letterhead
+Disallow: /freight-calculator
+
+Sitemap: https://integratedtech.ca/sitemap.xml

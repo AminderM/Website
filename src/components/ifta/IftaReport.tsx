@@ -8,9 +8,9 @@ import { ParsedTrip, ParsedFuelReceipt, JurisdictionRow } from '../../hooks/useI
 import { useIftaCalculation, IftaCalculationResult } from '../../hooks/useIftaCalculation';
 import { useIftaRates } from '../../hooks/useIftaRates';
 import JurisdictionTable from './JurisdictionTable';
+import { BACKEND_URL } from '../../config/api';
 
-const PDF_ENDPOINT = 'https://api.staging.integratedtech.ca/api/web-tools/letterhead/pdf';
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'https://api.staging.integratedtech.ca';
+const PDF_ENDPOINT = `${BACKEND_URL}/api/web-tools/letterhead/pdf`;
 
 interface Props {
   trips: ParsedTrip[];

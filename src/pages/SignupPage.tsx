@@ -3,6 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, User, Phone, AlertCircle } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
+import SEO from '../components/SEO';
+import { BACKEND_URL } from '../config/api';
 
 const SignupPage: React.FC = () => {
   const [name, setName] = useState('');
@@ -26,8 +28,8 @@ const SignupPage: React.FC = () => {
       setError('Please enter a valid email address');
       return false;
     }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters');
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters');
       return false;
     }
     if (password !== confirmPassword) {
@@ -45,7 +47,7 @@ const SignupPage: React.FC = () => {
     setIsLoading(true);
     try {
       const result = await signup({ full_name: name, email, password, phone: phone || undefined });
-      fetch('https://api.staging.integratedtech.ca/api/customer-analytics/track/conversion', {
+      fetch(`${BACKEND_URL}/api/customer-analytics/track/conversion`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -80,6 +82,12 @@ const SignupPage: React.FC = () => {
 
   return (
     <div className={`min-h-screen pt-32 pb-16 px-4 ${isDark ? 'bg-dark-400' : 'bg-gray-50'}`}>
+      <SEO
+        title="Create Account | Integra AI"
+        description="Sign up for Integra AI and start managing your freight operations with AI-powered tools."
+        canonical="https://integratedtech.ca/signup"
+        noIndex={true}
+      />
       <div className="max-w-md mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
@@ -87,7 +95,7 @@ const SignupPage: React.FC = () => {
             Create Account
           </h1>
           <p className={isDark ? 'text-gray-400' : 'text-gray-600'}>
-            Start generating professional BOLs in minutes
+            Free IFTA, BOL, invoice and fuel surcharge tools. No credit card.
           </p>
         </div>
 
@@ -169,7 +177,7 @@ const SignupPage: React.FC = () => {
                 />
               </div>
               <p className={`text-xs mt-1 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-                At least 6 characters
+                At least 8 characters
               </p>
             </div>
 
