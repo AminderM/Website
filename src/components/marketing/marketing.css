@@ -52,7 +52,9 @@
 .mk-section--short { padding-top: 96px; padding-bottom: 96px; }
 .mk-band { background: var(--bg-raised); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .mk-rule-top { border-top: 1px solid var(--line); }
-.mk-grid-gap { display: grid; gap: 2px; background: var(--line); border: 1px solid var(--line); }
+/* Hairline grid: each cell draws its own 1px outline, so a short last row leaves no grey block. */
+.mk-grid-gap { display: grid; gap: 1px; padding: 1px; }
+.mk-grid-gap > * { outline: 1px solid var(--line); }
 @media (max-width: 640px) {
   .mk-section { padding-top: 72px; padding-bottom: 72px; }
   .mk-section--short { padding-top: 64px; padding-bottom: 64px; }
@@ -406,3 +408,88 @@
   padding: 12px 16px; background: var(--red); color: #fff; font-weight: 600; text-decoration: none;
 }
 .mk [id] { scroll-margin-top: 80px; }
+
+/* ─────────────────────────────────────────────
+   App pages (sign-in, account, tools) in the same system
+───────────────────────────────────────────── */
+/* .mk-page: tokens + type for a page inside the app shell, without the full-page flex layout. */
+.mk.mk-page { min-height: 0; display: block; background: transparent; overflow-x: visible; }
+
+.mk-auth { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; padding-top: 88px; padding-bottom: 112px; }
+.mk-auth__intro { flex: 1 1 420px; min-width: 0; }
+.mk-auth__panel { flex: 1 1 420px; max-width: 520px; min-width: 0; }
+@media (max-width: 640px) { .mk-auth { padding-top: 48px; padding-bottom: 72px; gap: 32px; } }
+
+.mk-panel { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 40px); }
+.mk-panel--raised { background: var(--bg-raised); }
+.mk-panel__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+
+.mk-field { position: relative; }
+.mk-field .mk-input { padding-right: 52px; }
+.mk-field__toggle {
+  position: absolute; right: 2px; top: 2px; bottom: 2px; width: 44px; display: flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; color: var(--text-subtle); cursor: pointer;
+}
+.mk-field__toggle:hover { color: #fff; }
+.mk-hint { margin: 8px 0 0; font-size: 14px; color: var(--text-subtle); }
+
+.mk-divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-subtle); }
+.mk-divider::before, .mk-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+.mk-alert--ok { border-color: #2E6B45; background: rgba(46, 107, 69, 0.15); }
+
+.mk-otp { display: flex; gap: 10px; justify-content: space-between; margin-bottom: 28px; }
+.mk-otp input {
+  width: 100%; max-width: 64px; height: 64px; text-align: center; background: var(--bg); color: #fff;
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  font-family: var(--font-display); font-weight: 800; font-size: 32px;
+}
+.mk-otp input:focus { outline: 2px solid var(--red-text); outline-offset: 0; border-color: transparent; }
+
+.mk .mk-textlink { background: none; border: 0; padding: 10px 0; min-height: 44px; cursor: pointer; font: inherit; color: var(--red-text); text-decoration: none; font-weight: 600; }
+.mk .mk-textlink:hover { color: #fff; }
+.mk .mk-textlink:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.mk-btn--block { width: 100%; }
+.mk-spinner { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, 0.3); border-top-color: #fff; border-radius: 50%; animation: mk-spin 0.8s linear infinite; }
+@keyframes mk-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .mk-spinner { animation-duration: 3s; } }
+
+/* Page header used on app pages (dashboard, account, tools) */
+.mk-apphead { padding-top: 56px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.mk-apphead .mk-h1 { font-size: clamp(44px, 6vw, 80px); }
+
+/* Account page layout */
+.mk-account { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.mk-account > :last-child { flex: 1 1 560px; min-width: 0; display: grid; gap: 24px; }
+.mk-account__tabs { flex: 0 0 220px; display: flex; flex-direction: column; gap: 2px; background: var(--line); border: 1px solid var(--line); }
+.mk .mk-account__tab {
+  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 18px; background: var(--bg-card); border: 0;
+  color: #C8C8C8; cursor: pointer; text-align: left;
+  font-family: var(--font-mono); font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.mk .mk-account__tab:hover { color: #fff; }
+.mk .mk-account__tab[aria-current='page'] { background: var(--red); color: #fff; }
+@media (max-width: 820px) {
+  .mk-account__tabs { flex: 1 1 100%; flex-direction: row; overflow-x: auto; }
+  .mk .mk-account__tab { flex: 1 0 auto; }
+}
+
+/* Skin: maps the Tailwind classes the Account page still uses onto the design tokens,
+   so its panels, buttons and text match without changing its markup or logic. */
+.mk-skin .rounded-md, .mk-skin .rounded-lg, .mk-skin .rounded-xl, .mk-skin .rounded-2xl { border-radius: var(--radius) !important; }
+.mk-skin .bg-dark-300, .mk-skin .bg-dark-400, .mk-skin .bg-gray-700, .mk-skin .bg-gray-800 { background-color: var(--bg-raised) !important; }
+.mk-skin .border-gray-600, .mk-skin .border-gray-700 { border-color: var(--line) !important; }
+.mk-skin .text-gray-300 { color: #D4D4D4 !important; }
+.mk-skin .text-gray-400, .mk-skin .text-gray-500, .mk-skin .text-zinc-500 { color: var(--text-subtle) !important; }
+.mk-skin .text-zinc-600, .mk-skin .text-zinc-700 { color: #7A7A7A !important; }
+.mk-skin .text-primary-400, .mk-skin .text-primary-500, .mk-skin .text-primary-600 { color: var(--red-text) !important; }
+.mk-skin .bg-primary-600 { background-color: var(--red) !important; }
+.mk-skin .bg-primary-900\/20 { background-color: rgba(204, 34, 38, 0.1) !important; }
+.mk-skin .border-primary-500, .mk-skin .border-primary-700\/50 { border-color: var(--red) !important; }
+.mk-skin button { font-family: var(--font-body); }
+.mk-skin button.bg-primary-600, .mk-skin button.bg-red-600, .mk-skin button.bg-yellow-500 {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 17px; min-height: 44px;
+}
+.mk-skin .text-sm { font-size: 15px; }
+.mk-skin .text-xs { font-size: 13px; }

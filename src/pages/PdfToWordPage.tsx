@@ -100,7 +100,7 @@ const PdfToWordPage: React.FC = () => {
             <div className="p-2.5 rounded-xl bg-blue-500/20">
               <FileText className="w-6 h-6 text-blue-400" />
             </div>
-            <h1 className="text-2xl font-black">PDF to Word</h1>
+            <h1 className="mk-toolh1 text-2xl font-black">PDF to Word</h1>
           </div>
           <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
             Convert a PDF document into an editable Word (.docx) file.

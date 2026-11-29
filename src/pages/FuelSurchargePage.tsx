@@ -125,7 +125,7 @@ const FuelSurchargePage: React.FC = () => {
             <Fuel className="w-8 h-8 text-orange-500" />
           </div>
           <div>
-            <h1 className={`text-3xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <h1 className={`mk-toolh1 text-3xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>
               Fuel Surcharge Calculator
             </h1>
             <p className={`mt-1 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>

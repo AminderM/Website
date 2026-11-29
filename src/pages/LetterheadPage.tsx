@@ -616,7 +616,7 @@ const LetterheadPage: React.FC = () => {
             <LayoutTemplate className="w-6 h-6 text-cyan-400" />
           </div>
           <div>
-            <h1 className={`text-2xl font-black ${isDark ? 'text-white' : 'text-gray-900'}`}>Letterhead Generator</h1>
+            <h1 className={`mk-toolh1 text-2xl font-black ${isDark ? 'text-white' : 'text-gray-900'}`}>Letterhead Generator</h1>
             <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Choose a template · Customize · Download as PDF or Word</p>
           </div>
         </div>

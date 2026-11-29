@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, KeyboardEvent, ClipboardEvent } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { Mail, AlertCircle, CheckCircle } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-import { useTheme } from '../contexts/ThemeContext';
 import SEO from '../components/SEO';
+import { Button } from '../components/marketing/Primitives';
+import { Alert, AuthLayout } from '../components/marketing/AuthLayout';
 
 const RESEND_COOLDOWN = 60;
 
@@ -11,8 +11,6 @@ const VerifyOTPPage: React.FC = () => {
   const { verifyOtp, resendOtp, pendingEmail } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
 
   // Email comes from navigation state (from SignupPage) or pendingEmail in context
   const emailFromState = (location.state as { email?: string } | null)?.email;
@@ -99,12 +97,6 @@ const VerifyOTPPage: React.FC = () => {
         return;
       }
       setError(msg);
-      // Show resend if expired or too many attempts
-      if (
-        msg.toLowerCase().includes('expired') ||
-        msg.toLowerCase().includes('too many')
-      ) {
-      }
       // Clear boxes on failure
       setDigits(['', '', '', '', '', '']);
       inputRefs.current[0]?.focus();
@@ -131,64 +123,28 @@ const VerifyOTPPage: React.FC = () => {
     }
   };
 
-  const inputBase = `w-12 h-14 text-center text-xl font-bold rounded-lg border-2 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500/40 ${
-    isDark
-      ? 'bg-gray-800 border-gray-600 text-white focus:border-primary-500'
-      : 'bg-white border-gray-300 text-gray-900 focus:border-primary-600'
-  }`;
-
   if (!email) return null;
 
   return (
-    <div className={`min-h-screen pt-32 pb-16 px-4 ${isDark ? 'bg-dark-400' : 'bg-gray-50'}`}>
+    <>
       <SEO
         title="Verify Your Account | Integra AI"
         description="Enter your verification code to complete your Integra AI account setup."
         canonical="https://integratedtech.ca/verify-otp"
         noIndex={true}
       />
-      <div className="max-w-md mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className={`inline-flex p-4 rounded-full mb-4 ${isDark ? 'bg-primary-900/30' : 'bg-primary-50'}`}>
-            <Mail className="w-8 h-8 text-primary-500" />
-          </div>
-          <h1 className={`text-3xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-            Verify Your Email
-          </h1>
-          <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-            We sent a 6-digit code to
-          </p>
-          <p className={`font-semibold mt-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-            {email}
-          </p>
-        </div>
+      <AuthLayout
+        eyebrow="Verify your email"
+        title={<>Check your<br /><span className="mk-accent">inbox.</span></>}
+        lead={<>We sent a 6-digit code to <strong style={{ color: '#fff' }}>{email}</strong>.</>}
+      >
+        <form onSubmit={handleSubmit}>
+          {error && <Alert>{error}</Alert>}
+          {resendSuccess && <Alert kind="ok">New code sent. Check your email.</Alert>}
 
-        {/* Card */}
-        <div className={`rounded-xl border shadow-lg ${isDark ? 'bg-dark-300 border-gray-700' : 'bg-white border-gray-200'} p-8`}>
-          <form onSubmit={handleSubmit}>
-            {/* Error */}
-            {error && (
-              <div className={`flex items-start gap-3 p-4 rounded-lg mb-6 border ${
-                isDark ? 'bg-red-950/30 border-red-800 text-red-300' : 'bg-red-50 border-red-200 text-red-700'
-              }`}>
-                <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
-                <p className="text-sm">{error}</p>
-              </div>
-            )}
-
-            {/* Resend success */}
-            {resendSuccess && (
-              <div className={`flex items-start gap-3 p-4 rounded-lg mb-6 border ${
-                isDark ? 'bg-green-950/30 border-green-800 text-green-300' : 'bg-green-50 border-green-200 text-green-700'
-              }`}>
-                <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
-                <p className="text-sm">New code sent — check your email.</p>
-              </div>
-            )}
-
-            {/* OTP Inputs */}
-            <div className="flex justify-center gap-3 mb-8">
+          <fieldset style={{ border: 0, margin: 0, padding: 0 }}>
+            <legend className="mk-label" style={{ marginBottom: 12 }}>6-digit code</legend>
+            <div className="mk-otp">
               {digits.map((digit, i) => (
                 <input
                   key={i}
@@ -200,55 +156,37 @@ const VerifyOTPPage: React.FC = () => {
                   onChange={(e) => handleDigitChange(i, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(i, e)}
                   onPaste={handlePaste}
-                  className={inputBase}
+                  aria-label={`Digit ${i + 1}`}
+                  autoComplete={i === 0 ? 'one-time-code' : 'off'}
                   data-testid={`otp-digit-${i}`}
                   autoFocus={i === 0}
                 />
               ))}
             </div>
+          </fieldset>
 
-            {/* Submit */}
-            <button
-              type="submit"
-              disabled={isVerifying || digits.join('').length < 6}
-              className="w-full btn-primary py-2 rounded-lg font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed mb-4"
-              data-testid="verify-otp-btn"
-            >
-              {isVerifying ? 'Verifying...' : 'Verify Code'}
-            </button>
+          <Button type="submit" disabled={isVerifying || digits.join('').length < 6} className="mk-btn--block">
+            <span data-testid="verify-otp-btn">{isVerifying ? 'Verifying…' : 'Verify code'}</span>
+          </Button>
 
-            {/* Resend */}
-            <div className="text-center">
-              {cooldown > 0 ? (
-                <p className={`text-sm ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
-                  Resend code in <span className="font-medium">{cooldown}s</span>
-                </p>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleResend}
-                  disabled={isResending}
-                  className={`text-sm font-medium transition-colors disabled:opacity-50 ${
-                    isDark ? 'text-primary-400 hover:text-primary-300' : 'text-primary-600 hover:text-primary-500'
-                  }`}
-                  data-testid="resend-otp-btn"
-                >
-                  {isResending ? 'Sending...' : "Didn't receive a code? Resend"}
-                </button>
-              )}
-            </div>
-          </form>
-        </div>
+          <div style={{ textAlign: 'center', marginTop: 16 }}>
+            {cooldown > 0 ? (
+              <p className="mk-body" style={{ color: 'var(--text-subtle)', padding: '10px 0' }}>
+                Resend code in <span style={{ color: '#fff' }}>{cooldown}s</span>
+              </p>
+            ) : (
+              <button type="button" onClick={handleResend} disabled={isResending} className="mk-textlink" data-testid="resend-otp-btn">
+                {isResending ? 'Sending…' : 'Didn’t receive a code? Resend'}
+              </button>
+            )}
+          </div>
+        </form>
 
-        {/* Back link */}
-        <p className={`text-center text-sm mt-6 ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
-          Wrong email?{' '}
-          <Link to="/signup" className="text-primary-600 hover:text-primary-500 font-medium transition-colors">
-            Go back
-          </Link>
+        <p className="mk-body" style={{ marginTop: 16, textAlign: 'center', color: 'var(--text-subtle)' }}>
+          Wrong email? <Link to="/signup" className="mk-textlink">Go back</Link>
         </p>
-      </div>
-    </div>
+      </AuthLayout>
+    </>
   );
 };
 

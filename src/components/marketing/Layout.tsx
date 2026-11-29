@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { nav, footer } from '../../content/site';
+import { isEnterpriseUser, isPaidUser } from '../../types/auth';
 import { Button } from './Primitives';
 import './marketing.css';
+import './app-shell.css';
 
 export const Brand: React.FC<{ to?: string }> = ({ to = '/' }) => (
   <Link to={to} className="mk-brand" aria-label="Integra AI home">
@@ -12,10 +14,75 @@ export const Brand: React.FC<{ to?: string }> = ({ to = '/' }) => (
   </Link>
 );
 
+/** Menu for signed-in users: same items and actions as the previous app navbar. */
+const UserMenu: React.FC = () => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
+
+  const tierLabel = isEnterpriseUser(user) ? 'Enterprise' : isPaidUser(user) ? 'Pro' : 'Free';
+  const initials = (() => {
+    const name = user?.full_name || user?.name || user?.email || '?';
+    const parts = name.split(/[\s@]/);
+    return (parts[0][0] + (parts[1]?.[0] || '')).toUpperCase();
+  })();
+  const go = (to: string) => { setOpen(false); navigate(to); };
+
+  return (
+    <div className="mk-usermenu" ref={ref}>
+      <button
+        type="button"
+        className="mk-usermenu__btn"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Account menu for ${user?.full_name || user?.name || user?.email || 'your account'}`}
+        onClick={() => setOpen(v => !v)}
+      >
+        {initials}
+      </button>
+      {open && (
+        <div className="mk-usermenu__panel" role="menu">
+          <div className="mk-usermenu__who">
+            <p className="mk-mono" style={{ margin: 0 }}>Signed in as</p>
+            <p className="mk-usermenu__email">{user?.email}</p>
+            <span className={`mk-status ${tierLabel === 'Free' ? 'mk-status--soon' : 'mk-status--beta'}`}>{tierLabel}</span>
+          </div>
+          <button type="button" role="menuitem" className="mk-usermenu__item" onClick={() => go('/tools')}>My tools</button>
+          <button type="button" role="menuitem" className="mk-usermenu__item" onClick={() => go('/account?tab=history')}>History</button>
+          <button type="button" role="menuitem" className="mk-usermenu__item" onClick={() => go('/account')}>Settings</button>
+          <button
+            type="button"
+            role="menuitem"
+            className="mk-usermenu__item mk-usermenu__item--danger"
+            onClick={() => { logout(); setOpen(false); navigate('/'); }}
+          >
+            Sign out
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
 export const MarketingNavbar: React.FC = () => {
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => { setOpen(false); }, [pathname, hash]);
 
@@ -36,10 +103,23 @@ export const MarketingNavbar: React.FC = () => {
         <Brand />
         <div className="mk-nav__links">{links}</div>
         <div className="mk-nav__actions">
-          <Link to={isAuthenticated ? '/tools' : '/login'} className="mk-nav__signin mk-nav__signin--desktop">
-            {isAuthenticated ? nav.myTools : nav.signIn}
-          </Link>
-          <Button to="/contact" size="sm">{nav.bookDemo}</Button>
+          {isAuthenticated ? (
+            <>
+              <Link
+                to="/tools"
+                className="mk-nav__signin mk-nav__signin--desktop"
+                aria-current={pathname === '/tools' ? 'page' : undefined}
+              >
+                {nav.myTools}
+              </Link>
+              <UserMenu />
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="mk-nav__signin mk-nav__signin--desktop">{nav.signIn}</Link>
+              <Button to="/contact" size="sm">{nav.bookDemo}</Button>
+            </>
+          )}
           <button
             type="button"
             className="mk-nav__toggle"
@@ -56,9 +136,21 @@ export const MarketingNavbar: React.FC = () => {
       </nav>
       <div id="mk-nav-drawer" className="mk-nav__drawer" data-open={open}>
         {links}
-        <Link to={isAuthenticated ? '/tools' : '/login'} className="mk-nav__link">
-          {isAuthenticated ? nav.myTools : nav.signIn}
-        </Link>
+        {isAuthenticated ? (
+          <>
+            <Link to="/tools" className="mk-nav__link">{nav.myTools}</Link>
+            <Link to="/account" className="mk-nav__link">Account settings</Link>
+            <button
+              type="button"
+              className="mk-nav__link mk-nav__link--button"
+              onClick={() => { logout(); setOpen(false); navigate('/'); }}
+            >
+              Sign out
+            </button>
+          </>
+        ) : (
+          <Link to="/login" className="mk-nav__link">{nav.signIn}</Link>
+        )}
       </div>
     </header>
   );
@@ -86,6 +178,21 @@ export const MarketingFooter: React.FC = () => (
       © {new Date().getFullYear()} {footer.legalName} · {footer.domain}
     </div>
   </footer>
+);
+
+/** Shell for the app pages (tools, account, sign-in): same navbar and footer as the public site. */
+export const AppShell: React.FC<{ children: React.ReactNode; extra?: React.ReactNode }> = ({ children, extra }) => (
+  <div className="mk-appshell">
+    <div className="mk mk--bare mk--sticky">
+      <a href="#main" className="mk-sr-only">Skip to content</a>
+      <MarketingNavbar />
+    </div>
+    <main id="main" className="mk-appshell__main">{children}</main>
+    {extra}
+    <div className="mk mk--bare">
+      <MarketingFooter />
+    </div>
+  </div>
 );
 
 /** Wraps every public page: sticky navbar, grain background, footer. */

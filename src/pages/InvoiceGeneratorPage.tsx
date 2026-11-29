@@ -554,7 +554,7 @@ const InvoiceGeneratorPage: React.FC = () => {
                 <Receipt className="w-6 h-6 text-purple-500" />
               </div>
               <div>
-                <h1 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>Invoice Generator</h1>
+                <h1 className={`mk-toolh1 text-xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>Invoice Generator</h1>
                 <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Fill in details — live preview updates instantly</p>
               </div>
             </div>

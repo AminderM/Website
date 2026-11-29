@@ -106,7 +106,7 @@ const WordToPdfPage: React.FC = () => {
             <div className="p-2.5 rounded-xl bg-indigo-500/20">
               <FileType className="w-6 h-6 text-indigo-400" />
             </div>
-            <h1 className="text-2xl font-black">Word to PDF</h1>
+            <h1 className="mk-toolh1 text-2xl font-black">Word to PDF</h1>
           </div>
           <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
             Convert a Word (.docx / .doc) document into a PDF file.
