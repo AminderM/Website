@@ -1,9 +1,19 @@
+# Public pages are open to search engines.
 User-agent: *
+Allow: /
+Allow: /product
+Allow: /use-cases
+Allow: /about
+Allow: /contact
+Allow: /free-tools
+
+# Account, checkout and the logged-in tools stay private.
 Disallow: /login
 Disallow: /signup
 Disallow: /forgot-password
 Disallow: /verify-otp
 Disallow: /checkout/
+Disallow: /account
 Disallow: /tools
 Disallow: /bol-generator
 Disallow: /fuel-surcharge
@@ -14,6 +24,5 @@ Disallow: /word-to-pdf
 Disallow: /e-signature
 Disallow: /letterhead
 Disallow: /freight-calculator
-Disallow: /account
 
 Sitemap: https://integratedtech.ca/sitemap.xml

@@ -4,23 +4,28 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1d4ed8" />
+    <meta name="theme-color" content="#0A0A0A" />
+
+    <!-- Fonts: Barlow family for public pages, Inter for the app -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800;900&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700;800&display=swap" />
 
     <!-- Fallback meta (overridden per-page by react-helmet-async) -->
-    <meta name="description" content="Integra AI is an AI-powered Transportation Management System for freight brokers, fleet owners, and dispatchers. Cut costs 50%, save 80% admin time." />
+    <meta data-fallback name="description" content="Free IFTA, fuel surcharge, BOL and invoice tools for carriers in Canada and the US, plus an AI-powered TMS for dispatch, driver pay and routing. Start free." />
 
     <!-- Open Graph defaults -->
     <meta property="og:site_name" content="Integra AI" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://integratedtech.ca/og-image.png" />
+    <meta data-fallback property="og:type" content="website" />
+    <meta data-fallback property="og:image" content="https://integratedtech.ca/og-image.png" />
     <meta property="og:locale" content="en_CA" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta data-fallback name="twitter:card" content="summary_large_image" />
 
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
     <!-- Fallback title (overridden per-page by react-helmet-async) -->
-    <title>Integra AI | AI-Powered TMS for Logistics</title>
+    <title data-fallback>Integra AI | Trucking TMS and Free IFTA, BOL and Invoice Tools</title>
 
     <!-- Organization + WebSite JSON-LD (site-wide) -->
     <script type="application/ld+json">
@@ -34,7 +39,7 @@
           "legalName": "Integrated Supply Chain Solutions",
           "url": "https://integratedtech.ca",
           "logo": { "@type": "ImageObject", "url": "https://integratedtech.ca/logo512.png" },
-          "description": "AI-powered Transportation Management System for freight brokers, fleet owners, and dispatchers.",
+          "description": "Trucking software for carriers, fleets and brokers in Canada and the US: free IFTA, BOL and invoice tools and an AI-powered TMS.",
           "foundingDate": "2024-07",
           "address": { "@type": "PostalAddress", "addressCountry": "CA" },
           "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "url": "https://integratedtech.ca/contact" },

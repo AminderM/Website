@@ -101,12 +101,22 @@ function sendAppLinkFile(body) {
 app.get('/.well-known/assetlinks.json', sendAppLinkFile(assetLinks));
 app.get('/.well-known/apple-app-site-association', sendAppLinkFile(appleAppSiteAssociation));
 
-// Serve static files FIRST
-app.use(express.static(BUILD_DIR));
+// Serve static files FIRST. redirect:false stops /product being 301'd to /product/.
+app.use(express.static(BUILD_DIR, { redirect: false }));
 
-// React fallback route (ONLY for non-static routes)
+// Prerendered public pages (scripts/prerender.js writes build/<route>/index.html).
+app.get('*', (req, res, next) => {
+  const route = path.normalize(decodeURIComponent(req.path)).replace(/^([/\\])+|([/\\])+$/g, '');
+  if (!route || path.extname(route)) return next();
+  const file = path.join(BUILD_DIR, route, 'index.html');
+  if (!file.startsWith(BUILD_DIR + path.sep) || !fs.existsSync(file)) return next();
+  res.sendFile(file);
+});
+
+// React fallback for the app routes: the unrendered shell (falls back to index.html on older builds).
+const APP_SHELL = fs.existsSync(path.join(BUILD_DIR, 'app-shell.html')) ? 'app-shell.html' : 'index.html';
 app.get('*', (req, res) => {
-  res.sendFile(path.join(BUILD_DIR, 'index.html'));
+  res.sendFile(path.join(BUILD_DIR, APP_SHELL));
 });
 
 app.listen(PORT, () => {
