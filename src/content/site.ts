@@ -84,6 +84,7 @@ export const footer = {
       links: [
         { label: 'All free tools', to: '/free-tools' },
         ...tools.filter(t => t.slug).map(t => ({ label: t.name, to: `/free-tools/${t.slug}` })),
+        { label: 'OSOW state rules map', to: '/free-tools/osow-map' },
       ],
     },
     {

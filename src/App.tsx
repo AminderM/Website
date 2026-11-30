@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { ThemeProvider } from './contexts/ThemeContext';
@@ -36,6 +36,9 @@ import SavedDocumentsSidebar from './components/SavedDocumentsSidebar';
 import ScrollToTop from './components/ScrollToTop';
 import './index.css';
 import { BACKEND_URL } from './config/api';
+
+// Loaded on demand: the map ships ~140 KB of state shapes and rules.
+const OsowMapPage = lazy(() => import('./pages/OsowMapPage'));
 
 const ANALYTICS_BASE = BACKEND_URL;
 
@@ -193,6 +196,7 @@ function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/free-tools" element={<FreeToolsPage />} />
+              <Route path="/free-tools/osow-map" element={<Suspense fallback={null}><OsowMapPage /></Suspense>} />
               <Route path="/free-tools/:slug" element={<FreeToolPage />} />
               <Route path="/blog" element={<BlogIndexPage />} />
               <Route path="/blog/:slug" element={<BlogPostPage />} />

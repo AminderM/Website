@@ -40,3 +40,7 @@
 .mk-prose th, .mk-prose td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .mk-prose th { font-family: var(--font-mono); font-weight: 400; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-subtle); }
 @media (max-width: 640px) { .mk-prose { font-size: 18px; } .mk-prose h2 { font-size: 32px; } }
+
+/* Free-tools hub: the OSOW map tile */
+.mk .mk-maptile { display: block; text-decoration: none; color: var(--text); border-top: 4px solid var(--red); transition: background-color 0.15s ease; }
+.mk .mk-maptile:hover { background: #151515; color: var(--text); }
