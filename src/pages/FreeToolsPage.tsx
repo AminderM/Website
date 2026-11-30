@@ -16,12 +16,16 @@ const FreeToolsPage: React.FC = () => (
       <p className="mk-lead" style={{ marginTop: 28, maxWidth: 680 }}>{hub.lead}</p>
 
       {/* Public lookup tool: no account, so it sits apart from the nine account tools. */}
-      <Link to={hub.map.to} className="mk-panel mk-maptile" style={{ marginTop: 56 }}>
-        <span className="mk-status mk-status--free">{hub.map.tag}</span>
-        <h2 className="mk-h3 mk-h3--lg" style={{ margin: '14px 0 10px' }}>{hub.map.title}</h2>
-        <span className="mk-body" style={{ display: 'block', maxWidth: 720 }}>{hub.map.copy}</span>
-        <span className="mk-toolcard__cta" style={{ display: 'block', marginTop: 16 }}>{hub.map.cta}</span>
-      </Link>
+      <div className="mk-maprow" style={{ marginTop: 56 }}>
+        {hub.maps.map(m => (
+          <Link key={m.to} to={m.to} className="mk-panel mk-maptile">
+            <span className="mk-status mk-status--free">{m.tag}</span>
+            <h2 className="mk-h3 mk-h3--lg" style={{ margin: '14px 0 10px' }}>{m.title}</h2>
+            <span className="mk-body" style={{ display: 'block' }}>{m.copy}</span>
+            <span className="mk-toolcard__cta" style={{ display: 'block', marginTop: 16 }}>{m.cta}</span>
+          </Link>
+        ))}
+      </div>
 
       <h2 className="mk-sr-only">All nine tools</h2>
       <div className="mk-grid-gap mk-tools" style={{ marginTop: 32 }}>

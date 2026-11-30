@@ -42,5 +42,6 @@
 @media (max-width: 640px) { .mk-prose { font-size: 18px; } .mk-prose h2 { font-size: 32px; } }
 
 /* Free-tools hub: the OSOW map tile */
+.mk .mk-maprow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
 .mk .mk-maptile { display: block; text-decoration: none; color: var(--text); border-top: 4px solid var(--red); transition: background-color 0.15s ease; }
 .mk .mk-maptile:hover { background: #151515; color: var(--text); }

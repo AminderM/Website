@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { SITE_URL } from '../content/site';
 import statesData from '../content/osow/states.json';
 import pathsData from '../content/osow/paths.json';
 import {
-  card, disclaimer, federal, hero, layers, LayerId, mapCopy, OsowState, osowSeo, stats, table, unlabelled,
+  card, disclaimer, federal, hero, layers, LayerId, mapCopy, OsowState, osowSeo, related, stats, table, unlabelled,
 } from '../content/osow/page';
 import '../components/marketing/osow-map.css';
 
@@ -312,6 +313,9 @@ const OsowMapPage: React.FC = () => {
             </table>
           </div>
           <p className="o-note">{disclaimer}</p>
+          <nav className="o-related" aria-label="Related tools">
+            {related.map(l => <Link key={l.to} to={l.to}>{l.label} →</Link>)}
+          </nav>
         </div>
       </section>
     </div>
