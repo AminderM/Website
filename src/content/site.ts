@@ -11,6 +11,7 @@ export const nav = {
     { label: 'Free tools', to: '/free-tools' },
     { label: 'Agentic AI', to: '/#agents' },
     { label: 'TMS', to: '/product' },
+    { label: 'Regulations', to: '/regulations' },
     { label: 'About', to: '/about' },
     { label: 'Contact', to: '/contact' },
   ],
@@ -76,6 +77,7 @@ export const footer = {
         { label: 'TMS', to: '/product' },
         { label: 'Agentic AI', to: '/product#agents' },
         { label: 'Mobile apps', to: '/product#apps' },
+        { label: 'Regulations', to: '/regulations' },
         { label: 'Contact sales', to: '/contact' },
       ],
     },
@@ -84,6 +86,7 @@ export const footer = {
       links: [
         { label: 'All free tools', to: '/free-tools' },
         ...tools.filter(t => t.slug).map(t => ({ label: t.name, to: `/free-tools/${t.slug}` })),
+        { label: 'OSOW state rules map', to: '/free-tools/osow-map' },
       ],
     },
     {

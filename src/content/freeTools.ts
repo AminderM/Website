@@ -13,6 +13,13 @@ export const hub = {
   eyebrow: 'Free tools',
   headline: 'Free tools that do the job',
   lead: 'Nine tools built for trucking paperwork. Make an account, use the tool, download the file. The free tools stay free. No credit card.',
+  map: {
+    tag: 'No account needed',
+    title: 'OSOW state rules map',
+    copy: 'Legal truck height, length and weight, escort triggers, superload thresholds and the permit office for all 50 states + DC. Hover, click, done.',
+    cta: 'Open the map →',
+    to: '/free-tools/osow-map',
+  },
   cardCta: 'Use it free →',
   contactCta: 'Talk to us →',
   next: {
