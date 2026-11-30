@@ -24,7 +24,8 @@ status: published                             # required: published or draft
 author: Integra AI                            # optional (default: Integra AI)
 image: https://media.example.com/ifta.jpg     # optional social preview, absolute https URL, 1200×630
 imageAlt: A fuel receipt next to a trip sheet # required when image is set
-tags: [IFTA, Fuel tax]                        # optional; the first tag shows above the title
+tags: [IFTA, Regulations]                     # optional; the first tag shows above the title.
+                                              # Tag "Regulations" to also list the article on /regulations.
 ---
 ```
 

@@ -15,6 +15,7 @@ const STATIC_ROUTES = [
   { path: '/free-tools/letterhead-generator', priority: '0.7' },
   { path: '/free-tools/osow-map', priority: '0.8' },
   { path: '/product', priority: '0.8' },
+  { path: '/regulations', priority: '0.8' },
   { path: '/blog', priority: '0.7' },
   { path: '/use-cases', priority: '0.6' },
   { path: '/about', priority: '0.5' },

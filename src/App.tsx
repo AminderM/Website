@@ -9,6 +9,7 @@ import FreeToolPage from './pages/FreeToolPage';
 import NotFoundPage from './pages/NotFoundPage';
 import BlogIndexPage from './pages/BlogIndexPage';
 import BlogPostPage from './pages/BlogPostPage';
+import RegulationsPage from './pages/RegulationsPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import ProductPage from './pages/ProductPage';
@@ -169,7 +170,7 @@ function useAnalyticsTracking() {
 
 // Every page shares the new navbar and footer. Public pages use the full marketing
 // layout; sign-in, account and tool pages use the app shell (tool content unchanged).
-const MARKETING_PATHS = ['/', '/product', '/use-cases', '/about', '/contact', '/free-tools', '/blog'];
+const MARKETING_PATHS = ['/', '/product', '/use-cases', '/about', '/contact', '/free-tools', '/blog', '/regulations'];
 const isMarketingPath = (path: string) =>
   MARKETING_PATHS.includes(path.replace(/\/+$/, '') || '/') || path.startsWith('/free-tools/') || path.startsWith('/blog/');
 
@@ -198,6 +199,7 @@ function App() {
               <Route path="/free-tools" element={<FreeToolsPage />} />
               <Route path="/free-tools/osow-map" element={<Suspense fallback={null}><OsowMapPage /></Suspense>} />
               <Route path="/free-tools/:slug" element={<FreeToolPage />} />
+              <Route path="/regulations" element={<RegulationsPage />} />
               <Route path="/blog" element={<BlogIndexPage />} />
               <Route path="/blog/:slug" element={<BlogPostPage />} />
               <Route path="/login" element={<LoginPage />} />
