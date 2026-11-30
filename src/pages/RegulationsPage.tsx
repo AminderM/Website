@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { Button, Container, Eyebrow, Lines, SmartLink } from '../components/marketing/Primitives';
-import { cta, guides, header, mapFeature, note, REGULATIONS_TAG, regulationsSeo } from '../content/regulations';
+import { cta, guides, header, mapFeatures, note, REGULATIONS_TAG, regulationsSeo } from '../content/regulations';
 import { SITE_URL } from '../content/site';
 import { ArticleSummary, formatDate, useBlogJson } from './blogData';
 
@@ -37,13 +37,17 @@ const RegulationsPage: React.FC = () => {
         </h1>
         <p className="mk-lead" style={{ marginTop: 28, maxWidth: 680 }}>{header.lead}</p>
 
-        {/* The interactive map */}
-        <Link to={mapFeature.to} className="mk-panel mk-maptile" style={{ marginTop: 56 }}>
-          <span className="mk-status mk-status--free">{mapFeature.tag}</span>
-          <h2 className="mk-h3 mk-h3--lg" style={{ margin: '14px 0 10px' }}>{mapFeature.title}</h2>
-          <span className="mk-body" style={{ display: 'block', maxWidth: 720 }}>{mapFeature.copy}</span>
-          <span className="mk-toolcard__cta" style={{ display: 'block', marginTop: 16 }}>{mapFeature.cta}</span>
-        </Link>
+        {/* The interactive maps */}
+        <div className="mk-maprow" style={{ marginTop: 56 }}>
+          {mapFeatures.map(m => (
+            <Link key={m.to} to={m.to} className="mk-panel mk-maptile">
+              <span className="mk-status mk-status--free">{m.tag}</span>
+              <h2 className="mk-h3 mk-h3--lg" style={{ margin: '14px 0 10px' }}>{m.title}</h2>
+              <span className="mk-body" style={{ display: 'block' }}>{m.copy}</span>
+              <span className="mk-toolcard__cta" style={{ display: 'block', marginTop: 16 }}>{m.cta}</span>
+            </Link>
+          ))}
+        </div>
       </Container>
 
       {/* Guides: every article tagged Regulations */}

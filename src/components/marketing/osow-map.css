@@ -132,6 +132,10 @@
 .osow .o-note { font-size: 11px; color: var(--o-mut); line-height: 1.8; margin-top: 16px; }
 .osow .o-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
+.osow .o-related { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; font-family: var(--font-mono, 'Share Tech Mono', monospace); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+.osow .o-related a { color: var(--red-text, #f2555a); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.osow .o-related a:hover { color: #fff; }
+
 @media (max-width: 900px) {
   .osow .o-main { grid-template-columns: minmax(0, 1fr); }
   .osow .o-card { position: static; }
