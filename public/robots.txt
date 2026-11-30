@@ -6,6 +6,7 @@ Allow: /use-cases
 Allow: /about
 Allow: /contact
 Allow: /free-tools
+Allow: /blog
 
 # Account, checkout and the logged-in tools stay private.
 Disallow: /login

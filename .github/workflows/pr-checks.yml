@@ -1,0 +1,76 @@
+name: PR checks
+
+# Required status checks for pull requests into main and staging.
+#  - build:   the full production build (blog generation, React build, prerender) must succeed.
+#  - content: articles in content/blog/ must be valid; PRs from the publishing app
+#             (repository variable PUBLISHER_LOGIN) may only add or change articles.
+on:
+  pull_request:
+    branches: [main, staging]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Build (blog, React, prerender)
+        run: npm run build
+        env:
+          CI: false
+
+      - name: Check build output
+        run: |
+          test -f build/version.json
+          test -f build/blog/index.html
+          grep -q "<loc>https://integratedtech.ca/blog</loc>" build/sitemap.xml
+          for f in $(node -e "require('./build/blog-data/index.json').articles.forEach(a=>console.log(a.slug))"); do
+            test -f "build/blog/$f/index.html"
+            grep -q "data-article-body" "build/blog/$f/index.html"
+            grep -q "<loc>https://integratedtech.ca/blog/$f</loc>" build/sitemap.xml
+          done
+          cat build/version.json
+
+  content:
+    name: content
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps --ignore-scripts
+
+      - name: Check articles and publisher PR scope
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PUBLISHER_LOGIN: ${{ vars.PUBLISHER_LOGIN }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          export CHANGED_FILES="$(git diff --name-status "$BASE_SHA...$HEAD_SHA")"
+          npm run check:content

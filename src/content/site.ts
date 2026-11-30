@@ -90,6 +90,7 @@ export const footer = {
       title: 'Company',
       links: [
         { label: 'About', to: '/about' },
+        { label: 'Blog', to: '/blog' },
         { label: 'Use cases', to: '/use-cases' },
         { label: 'Contact', to: '/contact' },
       ],

@@ -17,23 +17,38 @@ const path = require('path');
 const http = require('http');
 const express = require('express');
 
+const { execSync } = require('child_process');
+const { STATIC_ROUTES } = require('./site-routes');
+
 const BUILD_DIR = path.join(__dirname, '..', 'build');
 
-// Keep in sync with public/sitemap.xml and src/content/freeTools.ts.
-const ROUTES = [
-  '/',
-  '/product',
-  '/use-cases',
-  '/about',
-  '/contact',
-  '/free-tools',
-  '/free-tools/ifta-calculator',
-  '/free-tools/fuel-surcharge-calculator',
-  '/free-tools/bol-generator',
-  '/free-tools/freight-invoice-generator',
-  '/free-tools/freight-rate-calculator',
-  '/free-tools/letterhead-generator',
-];
+// Public pages (scripts/site-routes.js) plus every published article (scripts/build-blog.js).
+function routes() {
+  const list = STATIC_ROUTES.map(r => r.path);
+  const index = path.join(BUILD_DIR, 'blog-data', 'index.json');
+  if (fs.existsSync(index)) {
+    const { articles } = JSON.parse(fs.readFileSync(index, 'utf8'));
+    articles.forEach(a => list.push(`/blog/${a.slug}`));
+  }
+  return list;
+}
+
+/**
+ * build/version.json: which commit is deployed. Served with no-cache by server.js.
+ * CI sets GITHUB_SHA / GITHUB_REF_NAME; locally we ask git.
+ */
+function writeVersion(articleCount) {
+  const git = cmd => { try { return execSync(cmd, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return null; } };
+  const version = {
+    commit: process.env.GITHUB_SHA || git('git rev-parse HEAD'),
+    branch: process.env.GITHUB_REF_NAME || git('git rev-parse --abbrev-ref HEAD'),
+    builtAt: new Date().toISOString(),
+    run: process.env.GITHUB_RUN_ID ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null,
+    articles: articleCount,
+  };
+  fs.writeFileSync(path.join(BUILD_DIR, 'version.json'), JSON.stringify(version, null, 2));
+  console.log(`[prerender] version.json -> ${version.commit} (${version.branch})`);
+}
 
 const CHROME_CANDIDATES = [
   process.env.PUPPETEER_EXECUTABLE_PATH,
@@ -88,6 +103,8 @@ async function dedupeHead(page) {
 }
 
 async function main() {
+  const ROUTES = routes();
+  writeVersion(ROUTES.filter(r => r.startsWith('/blog/')).length);
   if (process.env.SKIP_PRERENDER === '1') {
     console.log('[prerender] SKIP_PRERENDER=1, skipping.');
     return;
@@ -131,7 +148,9 @@ async function main() {
       const h1 = await page.$eval('#main h1', el => el.textContent.trim());
       await page.close();
 
-      if (!html.includes('id="main"') || !h1) {
+      // An article page must carry its body in the saved HTML, not just the heading.
+      const missingBody = route.startsWith('/blog/') && !html.includes('data-article-body');
+      if (!html.includes('id="main"') || !h1 || missingBody) {
         console.error(`[prerender] ${route}: no content rendered`);
         failed++;
         continue;

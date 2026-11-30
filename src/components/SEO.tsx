@@ -7,6 +7,10 @@ interface SEOProps {
   canonical: string;
   ogImage?: string;
   noIndex?: boolean;
+  /** Open Graph type: "website" (default) or "article". */
+  ogType?: 'website' | 'article';
+  /** Alt text for the social preview image. */
+  ogImageAlt?: string;
   /** Structured data (schema.org) objects, rendered as JSON-LD. */
   jsonLd?: object | object[];
 }
@@ -19,6 +23,8 @@ const SEO: React.FC<SEOProps> = ({
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
   noIndex = false,
+  ogType = 'website',
+  ogImageAlt,
   jsonLd,
 }) => (
   <Helmet>
@@ -33,7 +39,8 @@ const SEO: React.FC<SEOProps> = ({
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

@@ -6,6 +6,7 @@ import { isEnterpriseUser, isPaidUser } from '../../types/auth';
 import { Button } from './Primitives';
 import './marketing.css';
 import './app-shell.css';
+import './blog.css';
 
 export const Brand: React.FC<{ to?: string }> = ({ to = '/' }) => (
   <Link to={to} className="mk-brand" aria-label="Integra AI home">

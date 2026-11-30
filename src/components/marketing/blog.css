@@ -1,0 +1,42 @@
+/* Blog index and article pages, in the same design system as the rest of the site. */
+.mk-posts { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); padding: 1px; }
+.mk-posts > li { list-style: none; }
+.mk .mk-postcard {
+  display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 260px; padding: 32px 28px 28px;
+  background: var(--bg-card); color: var(--text); text-decoration: none; transition: background-color 0.15s ease;
+}
+.mk .mk-postcard:hover { background: #151515; color: var(--text); }
+.mk-postcard__desc { flex: 1; }
+
+.mk-article { max-width: 760px; }
+.mk-article__title { font-size: clamp(44px, 6.5vw, 84px); }
+.mk-article__meta { margin: 24px 0 0; padding-bottom: 32px; border-bottom: 1px solid var(--line); text-transform: none; letter-spacing: 0.04em; }
+.mk-article__image { display: block; width: 100%; height: auto; margin: 40px 0 0; border: 1px solid var(--line); border-radius: var(--radius); }
+
+.mk-prose { margin-top: 40px; font-size: 19px; line-height: 1.65; color: #D6D6D6; }
+.mk-prose > * + * { margin-top: 1.1em; }
+.mk-prose h2, .mk-prose h3, .mk-prose h4 {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase; color: #fff; line-height: 1;
+}
+.mk-prose h2 { font-size: 38px; margin-top: 1.8em; }
+.mk-prose h3 { font-size: 28px; margin-top: 1.6em; }
+.mk-prose h4 { font-size: 22px; margin-top: 1.4em; }
+.mk-prose p, .mk-prose li { max-width: 68ch; }
+.mk-prose strong { color: #fff; }
+.mk-prose a { color: var(--red-text); text-decoration: underline; text-underline-offset: 3px; }
+.mk-prose a:hover { color: #fff; }
+.mk-prose ul, .mk-prose ol { padding-left: 1.4em; }
+.mk-prose ul { list-style: square; }
+.mk-prose ol { list-style: decimal; }
+.mk-prose li + li { margin-top: 0.4em; }
+.mk-prose li::marker { color: var(--red-text); }
+.mk-prose blockquote { margin-left: 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--red); color: #fff; font-size: 21px; }
+.mk-prose code { font-family: var(--font-mono); font-size: 0.85em; background: var(--bg-raised); border: 1px solid var(--line); padding: 1px 6px; border-radius: var(--radius); }
+.mk-prose pre { overflow-x: auto; background: var(--bg-raised); border: 1px solid var(--line); padding: 16px; border-radius: var(--radius); }
+.mk-prose pre code { border: 0; padding: 0; background: none; }
+.mk-prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
+.mk-prose img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.mk-prose table { width: 100%; border-collapse: collapse; font-size: 16px; display: block; overflow-x: auto; }
+.mk-prose th, .mk-prose td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.mk-prose th { font-family: var(--font-mono); font-weight: 400; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-subtle); }
+@media (max-width: 640px) { .mk-prose { font-size: 18px; } .mk-prose h2 { font-size: 32px; } }

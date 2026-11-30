@@ -7,6 +7,8 @@ import { AppShell, MarketingLayout } from './components/marketing/Layout';
 import FreeToolsPage from './pages/FreeToolsPage';
 import FreeToolPage from './pages/FreeToolPage';
 import NotFoundPage from './pages/NotFoundPage';
+import BlogIndexPage from './pages/BlogIndexPage';
+import BlogPostPage from './pages/BlogPostPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import ProductPage from './pages/ProductPage';
@@ -164,9 +166,9 @@ function useAnalyticsTracking() {
 
 // Every page shares the new navbar and footer. Public pages use the full marketing
 // layout; sign-in, account and tool pages use the app shell (tool content unchanged).
-const MARKETING_PATHS = ['/', '/product', '/use-cases', '/about', '/contact', '/free-tools'];
+const MARKETING_PATHS = ['/', '/product', '/use-cases', '/about', '/contact', '/free-tools', '/blog'];
 const isMarketingPath = (path: string) =>
-  MARKETING_PATHS.includes(path.replace(/\/+$/, '') || '/') || path.startsWith('/free-tools/');
+  MARKETING_PATHS.includes(path.replace(/\/+$/, '') || '/') || path.startsWith('/free-tools/') || path.startsWith('/blog/');
 
 // Layout wrapper
 const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -192,6 +194,8 @@ function App() {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/free-tools" element={<FreeToolsPage />} />
               <Route path="/free-tools/:slug" element={<FreeToolPage />} />
+              <Route path="/blog" element={<BlogIndexPage />} />
+              <Route path="/blog/:slug" element={<BlogPostPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />
               <Route path="/verify-otp" element={<VerifyOTPPage />} />

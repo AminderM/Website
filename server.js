@@ -101,6 +101,15 @@ function sendAppLinkFile(body) {
 app.get('/.well-known/assetlinks.json', sendAppLinkFile(assetLinks));
 app.get('/.well-known/apple-app-site-association', sendAppLinkFile(appleAppSiteAssociation));
 
+// Which commit is deployed (written by scripts/prerender.js). Never cached, so a
+// publisher can poll it right after a deploy. 404 (not the app page) if missing.
+app.get('/version.json', (req, res) => {
+  const file = path.join(BUILD_DIR, 'version.json');
+  if (!fs.existsSync(file)) return res.status(404).type('text/plain').send('Not found');
+  res.set('Cache-Control', 'no-store');
+  res.sendFile(file);
+});
+
 // Serve static files FIRST. redirect:false stops /product being 301'd to /product/.
 app.use(express.static(BUILD_DIR, { redirect: false }));
 
@@ -116,6 +125,9 @@ app.get('*', (req, res, next) => {
 // React fallback for the app routes: the unrendered shell (falls back to index.html on older builds).
 const APP_SHELL = fs.existsSync(path.join(BUILD_DIR, 'app-shell.html')) ? 'app-shell.html' : 'index.html';
 app.get('*', (req, res) => {
+  // Every published article is prerendered, so an unknown /blog/<slug> is a real 404
+  // (the app still renders its "not found" page). Lets a publisher tell "live" from "missing".
+  if (/^\/blog\/[^/]+\/?$/.test(req.path)) res.status(404);
   res.sendFile(path.join(BUILD_DIR, APP_SHELL));
 });
 
