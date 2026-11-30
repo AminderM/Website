@@ -127,7 +127,11 @@ const APP_SHELL = fs.existsSync(path.join(BUILD_DIR, 'app-shell.html')) ? 'app-s
 app.get('*', (req, res) => {
   // Every published article is prerendered, so an unknown /blog/<slug> is a real 404
   // (the app still renders its "not found" page). Lets a publisher tell "live" from "missing".
-  if (/^\/blog\/[^/]+\/?$/.test(req.path)) res.status(404);
+  // Sent from memory rather than sendFile, which can reset the status code to 200.
+  if (/^\/blog\/[^/]+\/?$/.test(req.path)) {
+    res.status(404).type('html').set('Cache-Control', 'no-cache');
+    return res.send(fs.readFileSync(path.join(BUILD_DIR, APP_SHELL)));
+  }
   res.sendFile(path.join(BUILD_DIR, APP_SHELL));
 });
 
