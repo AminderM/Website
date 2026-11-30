@@ -87,6 +87,8 @@ export const footer = {
         { label: 'All free tools', to: '/free-tools' },
         ...tools.filter(t => t.slug).map(t => ({ label: t.name, to: `/free-tools/${t.slug}` })),
         { label: 'OSOW state rules map', to: '/free-tools/osow-map' },
+        { label: 'North America truck rules', to: '/free-tools/north-america-truck-rules' },
+        { label: 'Canada trucking rules', to: '/free-tools/canada-trucking-rules' },
       ],
     },
     {

@@ -14,6 +14,8 @@ const STATIC_ROUTES = [
   { path: '/free-tools/freight-rate-calculator', priority: '0.8' },
   { path: '/free-tools/letterhead-generator', priority: '0.7' },
   { path: '/free-tools/osow-map', priority: '0.8' },
+  { path: '/free-tools/north-america-truck-rules', priority: '0.8' },
+  { path: '/free-tools/canada-trucking-rules', priority: '0.8' },
   { path: '/product', priority: '0.8' },
   { path: '/regulations', priority: '0.8' },
   { path: '/blog', priority: '0.7' },

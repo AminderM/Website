@@ -40,6 +40,8 @@ import { BACKEND_URL } from './config/api';
 
 // Loaded on demand: the map ships ~140 KB of state shapes and rules.
 const OsowMapPage = lazy(() => import('./pages/OsowMapPage'));
+const NorthAmericaMapPage = lazy(() => import('./pages/NorthAmericaMapPage'));
+const CanadaRulesPage = lazy(() => import('./pages/CanadaRulesPage'));
 
 const ANALYTICS_BASE = BACKEND_URL;
 
@@ -198,6 +200,8 @@ function App() {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/free-tools" element={<FreeToolsPage />} />
               <Route path="/free-tools/osow-map" element={<Suspense fallback={null}><OsowMapPage /></Suspense>} />
+              <Route path="/free-tools/north-america-truck-rules" element={<Suspense fallback={null}><NorthAmericaMapPage /></Suspense>} />
+              <Route path="/free-tools/canada-trucking-rules" element={<Suspense fallback={null}><CanadaRulesPage /></Suspense>} />
               <Route path="/free-tools/:slug" element={<FreeToolPage />} />
               <Route path="/regulations" element={<RegulationsPage />} />
               <Route path="/blog" element={<BlogIndexPage />} />

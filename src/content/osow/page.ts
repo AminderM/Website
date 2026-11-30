@@ -193,3 +193,8 @@ export const disclaimer =
 
 /** Small Northeast states whose labels would overlap. */
 export const unlabelled = new Set(['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC']);
+
+export const related = [
+  { label: 'North America truck rules map', to: '/free-tools/north-america-truck-rules' },
+  { label: 'Canada trucking rules by province', to: '/free-tools/canada-trucking-rules' },
+];
