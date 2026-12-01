@@ -20,12 +20,15 @@ module.exports = {
           800: '#991B1B',
           900: '#7F1D1D',
         },
+        // Dark-mode surfaces for the tool pages, mapped onto the Slate theme tokens (src/theme.css).
         dark: {
-          DEFAULT: '#0A0A0A',
-          50: '#1A1A1A',
-          100: '#141414',
-          200: '#0F0F0F',
-          300: '#0A0A0A',
+          DEFAULT: 'var(--bg)',
+          50: 'var(--hover)',
+          100: 'var(--hover)',
+          200: 'var(--hover)',
+          300: 'var(--card)',
+          400: 'var(--bg)',
+          500: 'var(--hover)',
         },
         neutral: {
           850: '#1F1F1F',

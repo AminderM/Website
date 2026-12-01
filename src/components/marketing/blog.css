@@ -5,7 +5,7 @@
   display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 260px; padding: 32px 28px 28px;
   background: var(--bg-card); color: var(--text); text-decoration: none; transition: background-color 0.15s ease;
 }
-.mk .mk-postcard:hover { background: #151515; color: var(--text); }
+.mk .mk-postcard:hover { background: var(--hover); color: var(--text); }
 .mk-postcard__desc { flex: 1; }
 
 .mk-article { max-width: 760px; }
@@ -13,24 +13,24 @@
 .mk-article__meta { margin: 24px 0 0; padding-bottom: 32px; border-bottom: 1px solid var(--line); text-transform: none; letter-spacing: 0.04em; }
 .mk-article__image { display: block; width: 100%; height: auto; margin: 40px 0 0; border: 1px solid var(--line); border-radius: var(--radius); }
 
-.mk-prose { margin-top: 40px; font-size: 19px; line-height: 1.65; color: #D6D6D6; }
+.mk-prose { margin-top: 40px; font-size: 19px; line-height: 1.65; color: var(--soft); }
 .mk-prose > * + * { margin-top: 1.1em; }
 .mk-prose h2, .mk-prose h3, .mk-prose h4 {
-  font-family: var(--font-display); font-weight: 800; text-transform: uppercase; color: #fff; line-height: 1;
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase; color: var(--ink); line-height: 1;
 }
 .mk-prose h2 { font-size: 38px; margin-top: 1.8em; }
 .mk-prose h3 { font-size: 28px; margin-top: 1.6em; }
 .mk-prose h4 { font-size: 22px; margin-top: 1.4em; }
 .mk-prose p, .mk-prose li { max-width: 68ch; }
-.mk-prose strong { color: #fff; }
+.mk-prose strong { color: var(--ink); }
 .mk-prose a { color: var(--red-text); text-decoration: underline; text-underline-offset: 3px; }
-.mk-prose a:hover { color: #fff; }
+.mk-prose a:hover { color: var(--ink); }
 .mk-prose ul, .mk-prose ol { padding-left: 1.4em; }
 .mk-prose ul { list-style: square; }
 .mk-prose ol { list-style: decimal; }
 .mk-prose li + li { margin-top: 0.4em; }
 .mk-prose li::marker { color: var(--red-text); }
-.mk-prose blockquote { margin-left: 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--red); color: #fff; font-size: 21px; }
+.mk-prose blockquote { margin-left: 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--red); color: var(--ink); font-size: 21px; }
 .mk-prose code { font-family: var(--font-mono); font-size: 0.85em; background: var(--bg-raised); border: 1px solid var(--line); padding: 1px 6px; border-radius: var(--radius); }
 .mk-prose pre { overflow-x: auto; background: var(--bg-raised); border: 1px solid var(--line); padding: 16px; border-radius: var(--radius); }
 .mk-prose pre code { border: 0; padding: 0; background: none; }
@@ -44,4 +44,4 @@
 /* Free-tools hub: the OSOW map tile */
 .mk .mk-maprow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
 .mk .mk-maptile { display: block; text-decoration: none; color: var(--text); border-top: 4px solid var(--red); transition: background-color 0.15s ease; }
-.mk .mk-maptile:hover { background: #151515; color: var(--text); }
+.mk .mk-maptile:hover { background: var(--hover); color: var(--text); }

@@ -90,7 +90,7 @@ const ProductPage: React.FC = () => {
                   {tools.map(t => (
                     <tr key={t.name}>
                       <td>
-                        {t.slug ? <Link to={toolHref(t)} style={{ color: '#fff' }}>{t.name}</Link> : t.name}
+                        {t.slug ? <Link to={toolHref(t)} style={{ color: 'var(--ink)' }}>{t.name}</Link> : t.name}
                       </td>
                       <td><StatusBadge value={t.access} /></td>
                       <td>{toolsSection.details[t.name]}</td>

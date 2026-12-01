@@ -144,6 +144,13 @@ async function main() {
       await page.waitForSelector('#main h1', { timeout: 20000 });
       await dedupeHead(page);
 
+      // The theme is chosen per visitor by the script at the top of <head>; don't bake the build's in.
+      await page.evaluate(() => {
+        const el = document.documentElement;
+        el.removeAttribute('data-ia-theme');
+        el.classList.remove('dark', 'light');
+        if (!el.getAttribute('class')) el.removeAttribute('class');
+      });
       const html = '<!DOCTYPE html>' + (await page.evaluate(() => document.documentElement.outerHTML));
       const h1 = await page.$eval('#main h1', el => el.textContent.trim());
       await page.close();

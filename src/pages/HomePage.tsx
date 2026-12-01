@@ -113,7 +113,7 @@ const HomePage: React.FC = () => (
             <div key={w.title}>
               <p className="mk-why__n">/{String(i + 1).padStart(2, '0')}</p>
               <h3 className="mk-h3">{w.title}</h3>
-              <p className="mk-body" style={{ color: '#ADADAD' }}>{w.copy}</p>
+              <p className="mk-body" style={{ color: 'var(--soft)' }}>{w.copy}</p>
             </div>
           ))}
         </div>

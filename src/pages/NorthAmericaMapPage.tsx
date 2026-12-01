@@ -17,7 +17,7 @@ const BORDERS = Object.values(bordersData as Record<string, string>);
 const BY: Record<string, NaRow> = Object.fromEntries(ROWS.map(r => [r.code, r]));
 const COUNTRIES: Country[] = ['US', 'CA', 'MX'];
 const RAMP = ['--na-r0', '--na-r1', '--na-r2', '--na-r3'];
-const NO_VALUE = '#262626';
+const NO_VALUE = 'var(--none)';
 const STORE = 'na-osow';
 type Unit = 'm' | 'i';
 
@@ -372,7 +372,7 @@ const NorthAmericaMapPage: React.FC = () => {
                   <path className="n-lead" d="M392 796H505" />
                   <text className="n-cname" x="335" y="808" textAnchor="middle">MEXICO</text>
                   <text className="n-cname sm" x="318" y="252" textAnchor="middle">ALASKA · USA</text>
-                  <rect x="30" y="704" width="190" height="112" fill="none" stroke="#3a3a3a" strokeDasharray="4 4" />
+                  <rect x="30" y="704" width="190" height="112" fill="none" style={{ stroke: 'var(--line)' }} strokeDasharray="4 4" />
                   <text className="n-cname sm" x="40" y="722">HAWAII · USA</text>
                 </g>
               </svg>

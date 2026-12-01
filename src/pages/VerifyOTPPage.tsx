@@ -136,7 +136,7 @@ const VerifyOTPPage: React.FC = () => {
       <AuthLayout
         eyebrow="Verify your email"
         title={<>Check your<br /><span className="mk-accent">inbox.</span></>}
-        lead={<>We sent a 6-digit code to <strong style={{ color: '#fff' }}>{email}</strong>.</>}
+        lead={<>We sent a 6-digit code to <strong style={{ color: 'var(--ink)' }}>{email}</strong>.</>}
       >
         <form onSubmit={handleSubmit}>
           {error && <Alert>{error}</Alert>}
@@ -172,7 +172,7 @@ const VerifyOTPPage: React.FC = () => {
           <div style={{ textAlign: 'center', marginTop: 16 }}>
             {cooldown > 0 ? (
               <p className="mk-body" style={{ color: 'var(--text-subtle)', padding: '10px 0' }}>
-                Resend code in <span style={{ color: '#fff' }}>{cooldown}s</span>
+                Resend code in <span style={{ color: 'var(--ink)' }}>{cooldown}s</span>
               </p>
             ) : (
               <button type="button" onClick={handleResend} disabled={isResending} className="mk-textlink" data-testid="resend-otp-btn">
