@@ -79,7 +79,7 @@ const ToolsDashboardPage: React.FC = () => {
           <div className="mk-panel mk-panel--raised" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '20px 24px', marginBottom: 32 }}>
             <p className="mk-body" style={{ color: 'var(--text)', display: 'flex', alignItems: 'center', gap: 12 }}>
               <span aria-hidden="true" style={{ width: 8, height: 8, background: 'var(--red)', flex: 'none' }} />
-              <span>You’re on the <strong style={{ color: '#fff' }}>Free</strong> plan. Talk to us to unlock all 9 tools.</span>
+              <span>You’re on the <strong style={{ color: 'var(--ink)' }}>Free</strong> plan. Talk to us to unlock all 9 tools.</span>
             </p>
             <Button to="/contact" size="sm" variant="secondary">Talk to us to unlock</Button>
           </div>

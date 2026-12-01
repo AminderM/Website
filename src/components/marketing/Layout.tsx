@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ThemeSwitch } from '../../contexts/ThemeContext';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { nav, footer } from '../../content/site';
@@ -104,6 +105,7 @@ export const MarketingNavbar: React.FC = () => {
         <Brand />
         <div className="mk-nav__links">{links}</div>
         <div className="mk-nav__actions">
+          <ThemeSwitch className="theme-switch--desktop" />
           {isAuthenticated ? (
             <>
               <Link
@@ -137,6 +139,7 @@ export const MarketingNavbar: React.FC = () => {
       </nav>
       <div id="mk-nav-drawer" className="mk-nav__drawer" data-open={open}>
         {links}
+        <div className="mk-nav__theme"><span>Theme</span><ThemeSwitch /></div>
         {isAuthenticated ? (
           <>
             <Link to="/tools" className="mk-nav__link">{nav.myTools}</Link>

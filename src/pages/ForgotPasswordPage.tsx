@@ -36,7 +36,7 @@ const ForgotPasswordPage: React.FC = () => {
           <div role="status">
             <h2 className="mk-h3" style={{ marginBottom: 12 }}>Check your inbox</h2>
             <p className="mk-body" style={{ marginBottom: 24 }}>
-              If <strong style={{ color: '#fff' }}>{email}</strong> has an account, you’ll receive a reset link shortly.
+              If <strong style={{ color: 'var(--ink)' }}>{email}</strong> has an account, you’ll receive a reset link shortly.
             </p>
             <Button to="/login" variant="secondary">Back to sign in</Button>
           </div>

@@ -3,12 +3,8 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: #0A0A0A;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 3px 3px, 7px 7px;
-  background-position: 0 0, 1px 2px;
+  background: var(--bg) radial-gradient(var(--dot) 1px, transparent 1px) 0 0 / 4px 4px;
+  color: var(--ink);
 }
 .mk-appshell__main { flex: 1; }
 
@@ -21,18 +17,18 @@
   line-height: 0.95 !important;
   text-transform: uppercase;
   letter-spacing: -0.005em;
-  color: #FFFFFF !important;
+  color: var(--ink) !important;
   background: none !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-text-fill-color: var(--ink) !important;
 }
 .mk-backlink {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 20px; padding: 10px 14px;
-  background: transparent; color: #C8C8C8; cursor: pointer;
-  border: 1px solid #3A3A3A; border-radius: 2px;
+  background: transparent; color: var(--mut); cursor: pointer;
+  border: 1px solid var(--line); border-radius: 2px;
   font-family: 'Share Tech Mono', ui-monospace, monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;
 }
-.mk-backlink:hover { color: #FFFFFF; border-color: #FFFFFF; }
-.mk-backlink:focus-visible { outline: 2px solid #F2555A; outline-offset: 2px; }
+.mk-backlink:hover { color: var(--ink); border-color: var(--strong); background: var(--hover); }
+.mk-backlink:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
 @media print { .mk-backlink { display: none; } }
 .mk.mk--sticky { position: sticky; top: 0; z-index: 1200; overflow: visible; }
 
@@ -45,19 +41,22 @@
 .mk-usermenu__panel {
   position: absolute; right: 0; top: calc(100% + 8px); width: 260px; z-index: 1300;
   background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: var(--radius);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--lift);
 }
 .mk-usermenu__who { padding: 16px; border-bottom: 1px solid var(--line); }
-.mk-usermenu__email { margin: 4px 0 10px; color: #fff; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk-usermenu__email { margin: 4px 0 10px; color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mk-usermenu__item {
   display: block; width: 100%; min-height: 44px; padding: 12px 16px; text-align: left; background: transparent; border: 0;
-  border-bottom: 1px solid var(--line); color: #C8C8C8; cursor: pointer;
+  border-bottom: 1px solid var(--line); color: var(--mut); cursor: pointer;
   font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
 }
 .mk-usermenu__item:last-child { border-bottom: 0; }
-.mk-usermenu__item:hover { background: var(--bg-card); color: #fff; }
+.mk-usermenu__item:hover { background: var(--hover); color: var(--ink); }
 .mk-usermenu__item--danger { color: var(--red-text); }
 .mk .mk-nav__link--button {
   width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line);
   text-align: left; cursor: pointer; color: var(--red-text);
 }
+
+/* Light theme: tool pages paint their own page background with bg-gray-50; use the site ground instead. */
+:root[data-ia-theme='light'] .mk-appshell .bg-gray-50.min-h-screen { background-color: var(--bg); }

@@ -20,7 +20,7 @@ const reducedMotion = () =>
 
 const fillFor = (s: OsowState, layer: LayerId) => {
   const v = s[layers[layer].field] as number | null;
-  if (v == null) return 'var(--o-line)';
+  if (v == null) return 'var(--none)';
   const bins = layers[layer].bins;
   const i = bins.findIndex(b => v < b.max);
   return `var(${BIN_VARS[i < 0 ? bins.length - 1 : i]})`;
@@ -241,7 +241,7 @@ const OsowMapPage: React.FC = () => {
               {L.bins.map((b, i) => (
                 <span key={b.label}><i style={{ background: `var(${BIN_VARS[i]})` }} aria-hidden="true" />{b.label}</span>
               ))}
-              <span><i style={{ background: 'var(--o-line)' }} aria-hidden="true" />{mapCopy.noValue}</span>
+              <span><i style={{ background: 'var(--none)' }} aria-hidden="true" />{mapCopy.noValue}</span>
             </div>
           </div>
 

@@ -15,7 +15,7 @@ const BY: Record<string, CaRow> = Object.fromEntries(ROWS.map(r => [r.code, r]))
 const ALPHA = [...ROWS].sort((a, b) => a.name.localeCompare(b.name));
 const TK = Object.fromEntries(topics.map(t => [t.k, t])) as Record<TopicKey, Topic>;
 const MAP_TOPICS = topics.filter(t => t.cats);
-const NO_VALUE = '#262626';
+const NO_VALUE = 'var(--none)';
 
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
