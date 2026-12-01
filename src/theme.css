@@ -1,0 +1,90 @@
+/* ─────────────────────────────────────────────
+   Integra AI colour themes: Slate (dark) and Light.
+   Source: "Integra AI — Slate & Light Theme: Developer Instructions".
+   The theme is one attribute on <html>: data-ia-theme="slate" | "light", set before first paint by the
+   script at the top of public/index.html and changed by the header switch (localStorage key "ia-theme").
+   The map tools read the same attribute and key. Components use these tokens only.
+───────────────────────────────────────────── */
+:root,
+:root[data-ia-theme='slate'] {
+  color-scheme: dark;
+  --bg: #262b33;
+  --card: #2f353f;
+  --panel: #2c323b;
+  --line: #434a56;
+  --rule2: #3a414c;
+  --ink: #f4f4f4;
+  --soft: #d6dbe2;
+  --mut: #b2b9c4;
+  --r: #CC2226;
+  --rt: #ff7b80; /* spec says #ff6b70; that is 4.46:1 on --card, so lifted to pass AA on --bg, --card and --hover */
+  --eyeb: #6e2a2e;
+  --strong: #f4f4f4;
+  --strong-ink: #14171c;
+  --hover: #333a45;
+  --tipbg: #1f242b;
+  --dot: rgba(255, 255, 255, 0.06);
+  /* Map-only tokens */
+  --r0: #4a272b;
+  --r1: #6e2227;
+  --r2: #a8232b;
+  --r3: #e8343c;
+  --us: #a3abb5;
+  --ca: #c8262e;
+  --mx: #9a6634;
+  --none: #3a404a;
+  --diff: #3a2a2e;
+  /* Status colours (form success messages) */
+  --ok-line: #3f8a5c;
+  --ok-bg: rgba(63, 138, 92, 0.16);
+  /* Red tint behind alerts */
+  --r-tint: rgba(204, 34, 38, 0.14);
+  /* Light-only card lift; none in Slate */
+  --lift: none;
+}
+:root[data-ia-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f5f2;
+  --card: #ffffff;
+  --panel: #ecebe7;
+  --line: #dcdad5;
+  --rule2: #e6e4df;
+  --ink: #141414;
+  --soft: #3b3e42;
+  --mut: #5d6166;
+  --r: #CC2226;
+  --rt: #CC2226;
+  --eyeb: #f0c4c6;
+  --strong: #141414;
+  --strong-ink: #ffffff;
+  --hover: #efeee9;
+  --tipbg: #141414;
+  --dot: rgba(0, 0, 0, 0.05);
+  --r0: #f6d3d5;
+  --r1: #e9969b;
+  --r2: #cf3a42;
+  --r3: #8e1218;
+  --us: #8e969e;
+  --ca: #c8262e;
+  --mx: #9a6634;
+  --none: #d6d3cd;
+  --diff: #fbeaea;
+  --ok-line: #2e6b45;
+  --ok-bg: rgba(46, 107, 69, 0.1);
+  --r-tint: rgba(204, 34, 38, 0.08);
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+html, body {
+  background: var(--bg) radial-gradient(var(--dot) 1px, transparent 1px) 0 0 / 4px 4px;
+  color: var(--ink);
+}
+
+/* Header Dark / Light switch */
+.theme-switch { display: inline-flex; border: 1px solid var(--line); flex: none; }
+.theme-switch button {
+  min-height: 44px; padding: 0 12px; border: 0; border-radius: 0; background: transparent; color: var(--mut); cursor: pointer;
+  font-family: 'Share Tech Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.theme-switch button:hover { color: var(--ink); }
+.theme-switch button[aria-pressed='true'] { background: var(--strong); color: var(--strong-ink); }
+.theme-switch button:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }

@@ -25,7 +25,7 @@ const UseCasesPage: React.FC = () => (
               </div>
               <div>
                 <p className="mk-ba__label mk-ba__label--after mk-mono">{labels.after}</p>
-                <p className="mk-audience__copy" style={{ color: '#fff' }}>{s.after}</p>
+                <p className="mk-audience__copy" style={{ color: 'var(--ink)' }}>{s.after}</p>
               </div>
             </div>
             <div style={{ marginTop: 24 }}>

@@ -71,15 +71,15 @@ export interface Topic {
   s: (r: CaRow) => string;
   /** Detail text for the one-rule table. */
   d: (r: CaRow) => string;
-  /** Map layer: category → colour (CSS var name or hex). */
+  /** Map layer: category → colour token (CSS custom property name). */
   cats?: Record<string, string>;
 }
 
 // The first five are map layers; the category words must match canada.json exactly.
 export const topics: Topic[] = [
   { k: 'limiter', l: 'Speed limiter', s: r => r.limiter, d: r => r.limiterNote, cats: { Yes: '--na-r3', No: '--na-r1' } },
-  { k: 'melt', l: 'Driver training', s: r => r.melt, d: r => r.meltNote, cats: { Yes: '--na-r3', 'Learning pathway': '--na-r2', No: '--na-r1', Check: '#262626' } },
-  { k: 'eld', l: 'ELD', s: r => r.eld, d: r => r.eldNote, cats: { Enforced: '--na-r3', 'Federal carriers only': '--na-r2', Check: '#262626' } },
+  { k: 'melt', l: 'Driver training', s: r => r.melt, d: r => r.meltNote, cats: { Yes: '--na-r3', 'Learning pathway': '--na-r2', No: '--na-r1', Check: '--none' } },
+  { k: 'eld', l: 'ELD', s: r => r.eld, d: r => r.eldNote, cats: { Enforced: '--na-r3', 'Federal carriers only': '--na-r2', Check: '--none' } },
   { k: 'winter', l: 'Winter equipment', s: r => r.winter, d: r => r.winterNote, cats: { Mandatory: '--na-r3', None: '--na-r1' } },
   { k: 'zone', l: 'HOS zone', s: r => r.zone, d: r => HOS[r.zone] || '', cats: { 'South of 60': '--na-r2', 'North of 60': '--na-r0' } },
   { k: 'osow', l: 'Oversize escorts', s: r => (r.escortW ? `${r.escortW.toFixed(1)} m` : 'Per permit'), d: r => `${r.escorts} ${r.travel}` },

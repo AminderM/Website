@@ -112,21 +112,21 @@ const ContactPage: React.FC = () => {
               </div>
               <div>
                 <dt className="mk-mono">{details.officeLabel}</dt>
-                <dd style={{ margin: '6px 0 0', color: '#fff' }}>{contact.office.join(', ')}</dd>
+                <dd style={{ margin: '6px 0 0', color: 'var(--ink)' }}>{contact.office.join(', ')}</dd>
               </div>
               <div>
                 <dt className="mk-mono">{details.hoursLabel}</dt>
                 <dd style={{ margin: '6px 0 0' }}>
                   {details.hours.map(h => (
-                    <span key={h.day} style={{ display: 'flex', justifyContent: 'space-between', gap: 16, maxWidth: 320, color: '#C8C8C8' }}>
-                      <span>{h.day}</span><span style={{ color: '#fff' }}>{h.time}</span>
+                    <span key={h.day} style={{ display: 'flex', justifyContent: 'space-between', gap: 16, maxWidth: 320, color: 'var(--mut)' }}>
+                      <span>{h.day}</span><span style={{ color: 'var(--ink)' }}>{h.time}</span>
                     </span>
                   ))}
                 </dd>
               </div>
               <div>
                 <dt className="mk-mono">{details.aiLabel}</dt>
-                <dd style={{ margin: '6px 0 0', color: '#fff' }}>{details.aiValue}</dd>
+                <dd style={{ margin: '6px 0 0', color: 'var(--ink)' }}>{details.aiValue}</dd>
               </div>
             </dl>
           </div>

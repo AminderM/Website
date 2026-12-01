@@ -88,7 +88,7 @@ const FreeToolPage: React.FC = () => {
             {page.get.map((g, i) => (
               <li key={g} className="mk-tile" style={{ minHeight: 0 }}>
                 <p className="mk-tile__code">{String(i + 1).padStart(2, '0')}</p>
-                <p className="mk-body" style={{ color: '#fff', fontSize: 17 }}>{g}</p>
+                <p className="mk-body" style={{ color: 'var(--ink)', fontSize: 17 }}>{g}</p>
               </li>
             ))}
           </ul>
