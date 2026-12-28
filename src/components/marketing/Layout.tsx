@@ -3,6 +3,8 @@ import { ThemeSwitch } from '../../contexts/ThemeContext';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { nav, footer } from '../../content/site';
+import { AI_ENABLED } from '../../ai/flags';
+import { chatCopy } from '../../content/chat';
 import { isEnterpriseUser, isPaidUser } from '../../types/auth';
 import { Button } from './Primitives';
 import './marketing.css';
@@ -64,6 +66,9 @@ const UserMenu: React.FC = () => {
             <span className={`mk-status ${tierLabel === 'Free' ? 'mk-status--soon' : 'mk-status--beta'}`}>{tierLabel}</span>
           </div>
           <button type="button" role="menuitem" className="mk-usermenu__item" onClick={() => go('/tools')}>My tools</button>
+          {AI_ENABLED && (
+            <button type="button" role="menuitem" className="mk-usermenu__item" onClick={() => go('/chat')}>{chatCopy.navLink}</button>
+          )}
           <button type="button" role="menuitem" className="mk-usermenu__item" onClick={() => go('/account?tab=history')}>History</button>
           <button type="button" role="menuitem" className="mk-usermenu__item" onClick={() => go('/account')}>Settings</button>
           <button
@@ -143,6 +148,7 @@ export const MarketingNavbar: React.FC = () => {
         {isAuthenticated ? (
           <>
             <Link to="/tools" className="mk-nav__link">{nav.myTools}</Link>
+            {AI_ENABLED && <Link to="/chat" className="mk-nav__link">{chatCopy.navLink}</Link>}
             <Link to="/account" className="mk-nav__link">Account settings</Link>
             <button
               type="button"

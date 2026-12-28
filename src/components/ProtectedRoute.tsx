@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
 interface ProtectedRouteProps {
-  component: React.ComponentType<any>;
+  component?: React.ComponentType<any>;
   children?: React.ReactNode;
 }
 

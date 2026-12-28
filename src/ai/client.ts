@@ -5,12 +5,9 @@ import { apiFetch, ApiError } from '../utils/apiFetch';
 import type {
   BrandResponse, ChatRequest, ChatResponse, ConversationDetail, ConversationList, FeedbackBody, UsageResponse,
 } from './types';
+import { AI_ENABLED, AI_SAMPLE_DATA } from './flags';
 
-/** Set at build time. Off unless exactly "true". */
-export const AI_SAMPLE_DATA = process.env.REACT_APP_AI_SAMPLE_DATA === 'true';
-
-/** The AI features are shown only when REACT_APP_AI_ENABLED is exactly "true" (off for the live site). */
-export const AI_ENABLED = process.env.REACT_APP_AI_ENABLED === 'true';
+export { AI_ENABLED, AI_SAMPLE_DATA };
 
 export interface AiApi {
   brand(): Promise<BrandResponse>;

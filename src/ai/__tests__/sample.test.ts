@@ -35,15 +35,15 @@ test('every error code in the agreement can be produced, with the agreed status 
     ai_guardrail_blocked: 422, ai_limit_reached: 429, ai_slow_down: 429, ai_unavailable: 503,
   };
   for (const code of AI_ERROR_CODES) {
-    const err = await ask(`hello [sample:${code}]`).catch(e => e);
+    const err = await ask(`hello [sample:${code}]`).catch((e: any) => e);
     expect(err).toBeInstanceOf(ApiError);
     expect(err.code).toBe(code);
     expect(err.status).toBe(statuses[code]);
     expect(typeof err.message).toBe('string');
   }
-  expect((await ask('[sample:ai_guardrail_blocked]').catch(e => e)).rule).toBeTruthy();
-  expect((await ask('[sample:ai_limit_reached]').catch(e => e)).resets_at).toBeTruthy();
-  expect((await ask('[sample:ai_slow_down]').catch(e => e)).retry_after).toBeGreaterThan(0);
+  expect((await ask('[sample:ai_guardrail_blocked]').catch((e: any) => e)).rule).toBeTruthy();
+  expect((await ask('[sample:ai_limit_reached]').catch((e: any) => e)).resets_at).toBeTruthy();
+  expect((await ask('[sample:ai_slow_down]').catch((e: any) => e)).retry_after).toBeGreaterThan(0);
 });
 
 test('usage matches the agreement shape; brand calls it "AI assistant" with no logo', async () => {

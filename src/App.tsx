@@ -42,6 +42,9 @@ import { BACKEND_URL } from './config/api';
 const OsowMapPage = lazy(() => import('./pages/OsowMapPage'));
 const NorthAmericaMapPage = lazy(() => import('./pages/NorthAmericaMapPage'));
 const CanadaRulesPage = lazy(() => import('./pages/CanadaRulesPage'));
+// AI chat: only built and routed when REACT_APP_AI_ENABLED is "true" (off for the live site). Written inline
+// so the build drops the page entirely when the setting is off.
+const ChatPage = process.env.REACT_APP_AI_ENABLED === 'true' ? lazy(() => import('./pages/ChatPage')) : null;
 
 const ANALYTICS_BASE = BACKEND_URL;
 
@@ -223,6 +226,9 @@ function App() {
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route path="/freight-calculator" element={<ProtectedRoute component={FreightCalculatorPage} />} />
               <Route path="/letterhead" element={<ProtectedRoute component={LetterheadPage} />} />
+              {ChatPage && (
+                <Route path="/chat" element={<ProtectedRoute><Suspense fallback={null}><ChatPage /></Suspense></ProtectedRoute>} />
+              )}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </AppLayout>
