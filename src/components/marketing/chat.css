@@ -42,7 +42,7 @@
 }
 .ai-chat__headtools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ai-sample { font-family: var(--ai-mono); font-size: 12px; letter-spacing: 0.12em; color: var(--mut); text-transform: none; }
-.ai-chat__drawerbtn { display: none; }
+.ai-btn.ai-chat__drawerbtn { display: none; }
 .ai-chat__isai { margin: 8px 0 0; font-size: 14px; color: var(--mut); }
 .ai-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); }
 
@@ -106,7 +106,7 @@
   .ai-chat { grid-template-columns: minmax(0, 1fr); }
   .ai-chat__side { display: none; border-right: 0; border-bottom: 1px solid var(--line); }
   .ai-chat__side[data-open='true'] { display: block; }
-  .ai-chat__drawerbtn { display: inline-flex; }
+  .ai-btn.ai-chat__drawerbtn { display: inline-flex; }
   .ai-q p { max-width: 92%; }
 }
 
