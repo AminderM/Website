@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { useTheme } from '../contexts/ThemeContext';
 import SEO from '../components/SEO';
 import { useAuth } from '../contexts/AuthContext';
@@ -27,6 +27,9 @@ import {
   Download,
 } from 'lucide-react';
 import { isPaidUser, isEnterpriseUser } from '../types/auth';
+
+// AI allowance card: only built when REACT_APP_AI_ENABLED is "true" (off for the live site).
+const AiAllowanceCard = process.env.REACT_APP_AI_ENABLED === 'true' ? lazy(() => import('../ai/AiAllowanceCard')) : null;
 
 type Tab = 'profile' | 'subscription' | 'payment' | 'security' | 'account' | 'history';
 
@@ -492,6 +495,15 @@ const AccountPage: React.FC = () => {
           {/* ── SUBSCRIPTION ── */}
           {activeTab === 'subscription' && (
             <div className="space-y-4">
+
+              {AiAllowanceCard && (
+                <Suspense fallback={null}>
+                  <AiAllowanceCard
+                    onUpgrade={() => (isPro ? openPortal() : startCheckout('pro', pricingCycle))}
+                    upgrading={portalLoading || checkoutLoading !== null}
+                  />
+                </Suspense>
+              )}
 
               {/* Current plan card */}
               <div className={card}>
